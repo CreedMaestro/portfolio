@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-06-12T03:19:31.906Z",
+  "generatedAt": "2026-12-10T09:04:30.171Z",
   "policy": {
     "publicOnly": true,
     "source": "08_public/portfolio/allowlist.json",
     "allowedRoot": "08_public"
   },
   "stats": {
-    "publicNodeCount": 32,
-    "publicEdgeCount": 122,
+    "publicNodeCount": 43,
+    "publicEdgeCount": 176,
     "excludedPrivateCount": 0
   },
   "nodes": [
@@ -412,21 +412,22 @@
         "second-brain",
         "handoff"
       ],
-      "summary": "여러 PC와 여러 AI 도구 사이에서 작업을 이어가기 위해 원본, 상태, 캐시, 실행 지침, 핸드오프 문서를 분리하는 운영 방식이다.",
+      "summary": "여러 PC와 AI 도구 사이에서 작업을 이어가기 위해 원본, 실행 상태, 임시 산출물, 핸드오프와 중간 체크포인트를 분리하는 운영 방식이다.",
       "tags": [
         "handoff",
         "multi-device",
         "continuity",
-        "workspace-routing"
+        "workspace-routing",
+        "checkpoint"
       ],
       "period": {
         "start": "2026-03",
-        "end": "2026-06"
+        "end": "2026-10"
       },
       "visibility": "public",
       "publicOnly": true,
       "sourcePath": "08_public/portfolio/nodes/cross-device-handoff-system.md",
-      "lastUpdated": "2026-06-09"
+      "lastUpdated": "2026-10-29"
     },
     {
       "id": "ai-workflow-career-positioning",
@@ -820,6 +821,300 @@
       "publicOnly": true,
       "sourcePath": "08_public/portfolio/nodes/meritz-dashboard-portfolio-demo.md",
       "lastUpdated": "2026-06-11"
+    },
+    {
+      "id": "okf-compatible-knowledge-layer",
+      "title": "OKF 호환 지식 운영 계층",
+      "type": "tool",
+      "domains": [
+        "second-brain",
+        "knowledge-management",
+        "ai-agent"
+      ],
+      "summary": "기존 LLM Wiki와 프로젝트별 원본 체계를 유지하면서, 여러 AI Agent가 같은 지식을 읽을 수 있도록 메타데이터·내보내기·검증 계층을 추가한 구조다.",
+      "tags": [
+        "okf",
+        "knowledge-graph",
+        "metadata",
+        "interoperability",
+        "agent-readable"
+      ],
+      "period": {
+        "start": "2026-07",
+        "end": "2026-07"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/okf-compatible-knowledge-layer.md",
+      "lastUpdated": "2026-07-13"
+    },
+    {
+      "id": "transactional-knowledge-refresh",
+      "title": "검증·복구 가능한 지식 갱신",
+      "type": "workflow",
+      "domains": [
+        "second-brain",
+        "automation",
+        "reliability"
+      ],
+      "summary": "지식 번들을 바로 덮어쓰지 않고 임시 생성, 검증, 정확한 파일 비교, 교체, 백업과 복구를 한 흐름으로 묶은 갱신 방식이다.",
+      "tags": [
+        "validation",
+        "rollback",
+        "reproducibility",
+        "cross-device",
+        "knowledge-refresh"
+      ],
+      "period": {
+        "start": "2026-07",
+        "end": "2026-07"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/transactional-knowledge-refresh.md",
+      "lastUpdated": "2026-07-13"
+    },
+    {
+      "id": "integrated-commerce-profit-settlement-dashboard",
+      "title": "통합 커머스 손익·정산 대시보드",
+      "type": "case",
+      "domains": [
+        "ecommerce",
+        "dashboard",
+        "data-modeling",
+        "operations"
+      ],
+      "summary": "판매, 매입원가, 채널 비용, 영업이익과 실제 정산 흐름을 한 화면에서 보되 서로 다른 회계 관점을 섞지 않도록 설계한 운영 대시보드다.",
+      "tags": [
+        "commerce",
+        "profitability",
+        "settlement",
+        "data-quality",
+        "dashboard"
+      ],
+      "period": {
+        "start": "2026-07",
+        "end": "2026-08"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/integrated-commerce-profit-settlement-dashboard.md",
+      "lastUpdated": "2026-08-25"
+    },
+    {
+      "id": "fifo-inventory-cost-ledger-design",
+      "title": "FIFO 재고·원가 원장 설계",
+      "type": "scenario",
+      "domains": [
+        "ecommerce",
+        "data-modeling",
+        "accounting",
+        "operations"
+      ],
+      "summary": "여러 판매 채널이 공유하는 재고의 원가를 한 번씩 배분하고, 재결제·묶음 매입·반품을 추적하는 FIFO 원장 설계와 적용 사례다.",
+      "tags": [
+        "fifo",
+        "inventory",
+        "cost-ledger",
+        "exceptions",
+        "event-identity",
+        "unit-conversion"
+      ],
+      "period": {
+        "start": "2026-08",
+        "end": "2026-12"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/fifo-inventory-cost-ledger-design.md",
+      "lastUpdated": "2026-12-10"
+    },
+    {
+      "id": "insurance-partner-education-portal",
+      "title": "보험 파트너 교육 포털",
+      "type": "case",
+      "domains": [
+        "insurance",
+        "education",
+        "mobile",
+        "workflow"
+      ],
+      "summary": "관리자용 운영 화면과 분리해, 시험 이후 온보딩·필수교육·상황 중심 상품 학습을 모바일에서 이어가도록 만든 교육 포털이다.",
+      "tags": [
+        "insurance",
+        "onboarding",
+        "education",
+        "mobile-portal",
+        "content-design"
+      ],
+      "period": {
+        "start": "2026-06",
+        "end": "2026-07"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/insurance-partner-education-portal.md",
+      "lastUpdated": "2026-07-03"
+    },
+    {
+      "id": "mobile-cardnews-production-workflow",
+      "title": "모바일 카드뉴스 제작 워크플로우",
+      "type": "workflow",
+      "domains": [
+        "education",
+        "content",
+        "automation",
+        "mobile"
+      ],
+      "summary": "검토 가능한 원고 데이터를 기준으로 카드별 HTML과 이미지를 재생성하고, 모바일 가독성과 최신성 경계를 확인하는 콘텐츠 제작 흐름이다.",
+      "tags": [
+        "cardnews",
+        "json",
+        "html",
+        "rendering",
+        "mobile-qa"
+      ],
+      "period": {
+        "start": "2026-07",
+        "end": "2026-07"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/mobile-cardnews-production-workflow.md",
+      "lastUpdated": "2026-07-03"
+    },
+    {
+      "id": "evidence-based-marketplace-sourcing",
+      "title": "근거 기반 멀티마켓 소싱",
+      "type": "case",
+      "domains": [
+        "ecommerce",
+        "sourcing",
+        "data-quality",
+        "operations"
+      ],
+      "summary": "국내 구매 후보와 여러 재판매 마켓을 비교할 때 상품 정체성, 실행 상태, 구매 판정, 근거 최신성을 분리해 판단하는 소싱 방식이다.",
+      "tags": [
+        "sourcing",
+        "product-identity",
+        "evidence",
+        "marketplace",
+        "exceptions"
+      ],
+      "period": {
+        "start": "2026-10",
+        "end": "2026-11"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/evidence-based-marketplace-sourcing.md",
+      "lastUpdated": "2026-11-12"
+    },
+    {
+      "id": "settlement-source-precedence",
+      "title": "정산 원본 우선순위와 잠정 상태",
+      "type": "workflow",
+      "domains": [
+        "ecommerce",
+        "accounting",
+        "data-quality",
+        "dashboard"
+      ],
+      "summary": "확정 리포트가 책임지는 범위만 대체하고, 정산과 원가가 확인된 손익을 잠정 판매 및 계산 불가 금액과 구분하는 기준이다.",
+      "tags": [
+        "settlement",
+        "source-precedence",
+        "provisional",
+        "recognition-date",
+        "reconciliation",
+        "subtotal",
+        "missing-fees"
+      ],
+      "period": {
+        "start": "2026-08",
+        "end": "2026-12"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/settlement-source-precedence.md",
+      "lastUpdated": "2026-12-10"
+    },
+    {
+      "id": "return-resale-event-identity",
+      "title": "반품·재판매 사건 정체성 검증",
+      "type": "insight",
+      "domains": [
+        "ecommerce",
+        "inventory",
+        "accounting",
+        "audit"
+      ],
+      "summary": "반품된 재고가 실제로 다시 판매됐는지 별도 증거로 연결하고, 취소나 추정 상태를 재판매 사실로 간주하지 않는 감사 원칙이다.",
+      "tags": [
+        "returns",
+        "resale",
+        "event-identity",
+        "inventory",
+        "auditability"
+      ],
+      "period": {
+        "start": "2026-09",
+        "end": "2026-10"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/return-resale-event-identity.md",
+      "lastUpdated": "2026-10-16"
+    },
+    {
+      "id": "promotion-history-event-deduplication",
+      "title": "할인 이력에서 반복 행사 구분",
+      "type": "case",
+      "domains": [
+        "ecommerce",
+        "sourcing",
+        "data-quality"
+      ],
+      "summary": "할인 관측을 행사 단위로 정리하고 수집 날짜나 행사 기간이 불명확한 기록을 표시해, 할인 주기의 근거를 남긴 사례다.",
+      "tags": [
+        "promotion",
+        "discount-history",
+        "deduplication",
+        "event-identity"
+      ],
+      "period": {
+        "start": "2026-11",
+        "end": "2026-12"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/promotion-history-event-deduplication.md",
+      "lastUpdated": "2026-12-10"
+    },
+    {
+      "id": "cloud-to-local-code-handoff",
+      "title": "클라우드 개발에서 로컬 운영으로 코드 인계",
+      "type": "workflow",
+      "domains": [
+        "operations",
+        "automation",
+        "handoff"
+      ],
+      "summary": "클라우드에서 코드와 합성 테스트를 검토하고 승인된 변경을 운영 PC에서 점검해 반영하는 인계 방식이다.",
+      "tags": [
+        "cloud-development",
+        "code-review",
+        "handoff",
+        "synthetic-tests"
+      ],
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "visibility": "public",
+      "publicOnly": true,
+      "sourcePath": "08_public/portfolio/nodes/cloud-to-local-code-handoff.md",
+      "lastUpdated": "2026-12-10"
     }
   ],
   "edges": [
@@ -1087,6 +1382,11 @@
       "source": "cross-device-handoff-system",
       "target": "public-private-knowledge-boundary",
       "type": "requires"
+    },
+    {
+      "source": "cross-device-handoff-system",
+      "target": "transactional-knowledge-refresh",
+      "type": "supports"
     },
     {
       "source": "ai-workflow-career-positioning",
@@ -1431,6 +1731,271 @@
     {
       "source": "meritz-dashboard-portfolio-demo",
       "target": "ai-workflow-career-positioning",
+      "type": "supports"
+    },
+    {
+      "source": "okf-compatible-knowledge-layer",
+      "target": "second-brain-search",
+      "type": "extends"
+    },
+    {
+      "source": "okf-compatible-knowledge-layer",
+      "target": "public-private-knowledge-boundary",
+      "type": "requires"
+    },
+    {
+      "source": "okf-compatible-knowledge-layer",
+      "target": "cross-device-handoff-system",
+      "type": "supports"
+    },
+    {
+      "source": "okf-compatible-knowledge-layer",
+      "target": "transactional-knowledge-refresh",
+      "type": "requires"
+    },
+    {
+      "source": "okf-compatible-knowledge-layer",
+      "target": "work-history-trial-error-log",
+      "type": "derived-from"
+    },
+    {
+      "source": "transactional-knowledge-refresh",
+      "target": "okf-compatible-knowledge-layer",
+      "type": "supports"
+    },
+    {
+      "source": "transactional-knowledge-refresh",
+      "target": "cross-device-handoff-system",
+      "type": "improves"
+    },
+    {
+      "source": "transactional-knowledge-refresh",
+      "target": "public-private-knowledge-boundary",
+      "type": "requires"
+    },
+    {
+      "source": "transactional-knowledge-refresh",
+      "target": "ai-agent-quality-evaluation",
+      "type": "instantiates"
+    },
+    {
+      "source": "integrated-commerce-profit-settlement-dashboard",
+      "target": "costco-dashboard-portfolio-demo",
+      "type": "extends"
+    },
+    {
+      "source": "integrated-commerce-profit-settlement-dashboard",
+      "target": "operations-dashboard-next-action",
+      "type": "instantiates"
+    },
+    {
+      "source": "integrated-commerce-profit-settlement-dashboard",
+      "target": "fifo-inventory-cost-ledger-design",
+      "type": "requires"
+    },
+    {
+      "source": "integrated-commerce-profit-settlement-dashboard",
+      "target": "policy-freshness-check",
+      "type": "requires"
+    },
+    {
+      "source": "integrated-commerce-profit-settlement-dashboard",
+      "target": "public-private-knowledge-boundary",
+      "type": "applies-to"
+    },
+    {
+      "source": "integrated-commerce-profit-settlement-dashboard",
+      "target": "work-history-trial-error-log",
+      "type": "derived-from"
+    },
+    {
+      "source": "fifo-inventory-cost-ledger-design",
+      "target": "integrated-commerce-profit-settlement-dashboard",
+      "type": "supports"
+    },
+    {
+      "source": "fifo-inventory-cost-ledger-design",
+      "target": "operations-dashboard-next-action",
+      "type": "improves"
+    },
+    {
+      "source": "fifo-inventory-cost-ledger-design",
+      "target": "work-history-trial-error-log",
+      "type": "derived-from"
+    },
+    {
+      "source": "fifo-inventory-cost-ledger-design",
+      "target": "public-private-knowledge-boundary",
+      "type": "applies-to"
+    },
+    {
+      "source": "insurance-partner-education-portal",
+      "target": "meritz-dashboard-portfolio-demo",
+      "type": "extends"
+    },
+    {
+      "source": "insurance-partner-education-portal",
+      "target": "branch-onboarding-workflow",
+      "type": "instantiates"
+    },
+    {
+      "source": "insurance-partner-education-portal",
+      "target": "education-visual-onboarding",
+      "type": "improves"
+    },
+    {
+      "source": "insurance-partner-education-portal",
+      "target": "mobile-cardnews-production-workflow",
+      "type": "requires"
+    },
+    {
+      "source": "insurance-partner-education-portal",
+      "target": "policy-freshness-check",
+      "type": "requires"
+    },
+    {
+      "source": "insurance-partner-education-portal",
+      "target": "public-private-knowledge-boundary",
+      "type": "applies-to"
+    },
+    {
+      "source": "mobile-cardnews-production-workflow",
+      "target": "insurance-partner-education-portal",
+      "type": "supports"
+    },
+    {
+      "source": "mobile-cardnews-production-workflow",
+      "target": "education-visual-onboarding",
+      "type": "instantiates"
+    },
+    {
+      "source": "mobile-cardnews-production-workflow",
+      "target": "prompt-library-ecommerce-detail-pages",
+      "type": "related-to"
+    },
+    {
+      "source": "mobile-cardnews-production-workflow",
+      "target": "policy-freshness-check",
+      "type": "requires"
+    },
+    {
+      "source": "mobile-cardnews-production-workflow",
+      "target": "ai-agent-quality-evaluation",
+      "type": "supports"
+    },
+    {
+      "source": "evidence-based-marketplace-sourcing",
+      "target": "global-commerce-regulation-margin",
+      "type": "extends"
+    },
+    {
+      "source": "evidence-based-marketplace-sourcing",
+      "target": "brand-channel-validation",
+      "type": "requires"
+    },
+    {
+      "source": "evidence-based-marketplace-sourcing",
+      "target": "policy-freshness-check",
+      "type": "requires"
+    },
+    {
+      "source": "evidence-based-marketplace-sourcing",
+      "target": "operations-dashboard-next-action",
+      "type": "instantiates"
+    },
+    {
+      "source": "evidence-based-marketplace-sourcing",
+      "target": "work-history-trial-error-log",
+      "type": "derived-from"
+    },
+    {
+      "source": "settlement-source-precedence",
+      "target": "integrated-commerce-profit-settlement-dashboard",
+      "type": "improves"
+    },
+    {
+      "source": "settlement-source-precedence",
+      "target": "fifo-inventory-cost-ledger-design",
+      "type": "requires"
+    },
+    {
+      "source": "settlement-source-precedence",
+      "target": "operations-dashboard-next-action",
+      "type": "supports"
+    },
+    {
+      "source": "settlement-source-precedence",
+      "target": "public-private-knowledge-boundary",
+      "type": "applies-to"
+    },
+    {
+      "source": "settlement-source-precedence",
+      "target": "work-history-trial-error-log",
+      "type": "derived-from"
+    },
+    {
+      "source": "return-resale-event-identity",
+      "target": "fifo-inventory-cost-ledger-design",
+      "type": "improves"
+    },
+    {
+      "source": "return-resale-event-identity",
+      "target": "settlement-source-precedence",
+      "type": "requires"
+    },
+    {
+      "source": "return-resale-event-identity",
+      "target": "integrated-commerce-profit-settlement-dashboard",
+      "type": "supports"
+    },
+    {
+      "source": "return-resale-event-identity",
+      "target": "operations-dashboard-next-action",
+      "type": "instantiates"
+    },
+    {
+      "source": "return-resale-event-identity",
+      "target": "public-private-knowledge-boundary",
+      "type": "applies-to"
+    },
+    {
+      "source": "promotion-history-event-deduplication",
+      "target": "evidence-based-marketplace-sourcing",
+      "type": "supports"
+    },
+    {
+      "source": "promotion-history-event-deduplication",
+      "target": "integrated-commerce-profit-settlement-dashboard",
+      "type": "extends"
+    },
+    {
+      "source": "promotion-history-event-deduplication",
+      "target": "policy-freshness-check",
+      "type": "requires"
+    },
+    {
+      "source": "promotion-history-event-deduplication",
+      "target": "work-history-trial-error-log",
+      "type": "derived-from"
+    },
+    {
+      "source": "cloud-to-local-code-handoff",
+      "target": "cross-device-handoff-system",
+      "type": "extends"
+    },
+    {
+      "source": "cloud-to-local-code-handoff",
+      "target": "public-private-knowledge-boundary",
+      "type": "requires"
+    },
+    {
+      "source": "cloud-to-local-code-handoff",
+      "target": "transactional-knowledge-refresh",
+      "type": "related-to"
+    },
+    {
+      "source": "cloud-to-local-code-handoff",
+      "target": "operations-dashboard-next-action",
       "type": "supports"
     }
   ]

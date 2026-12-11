@@ -1,15 +1,15 @@
 window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
   "publicIndex": {
-    "generatedAt": "2026-06-12T03:19:31.906Z",
+    "generatedAt": "2026-12-10T09:04:30.171Z",
     "policy": {
       "publicOnly": true,
       "source": "08_public/portfolio/allowlist.json",
       "allowedRoot": "08_public"
     },
     "stats": {
-      "publicSearchItemCount": 32,
-      "publicGraphNodeCount": 32,
-      "publicGraphEdgeCount": 122,
+      "publicSearchItemCount": 43,
+      "publicGraphNodeCount": 43,
+      "publicGraphEdgeCount": 176,
       "excludedPrivateCount": 0
     },
     "items": [
@@ -744,12 +744,13 @@ window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
           "second-brain",
           "handoff"
         ],
-        "summary": "여러 PC와 여러 AI 도구 사이에서 작업을 이어가기 위해 원본, 상태, 캐시, 실행 지침, 핸드오프 문서를 분리하는 운영 방식이다.",
+        "summary": "여러 PC와 AI 도구 사이에서 작업을 이어가기 위해 원본, 실행 상태, 임시 산출물, 핸드오프와 중간 체크포인트를 분리하는 운영 방식이다.",
         "tags": [
           "handoff",
           "multi-device",
           "continuity",
-          "workspace-routing"
+          "workspace-routing",
+          "checkpoint"
         ],
         "relatedNodes": [
           {
@@ -766,19 +767,24 @@ window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
             "id": "public-private-knowledge-boundary",
             "title": "공개/비공개 지식 분리",
             "type": "requires"
+          },
+          {
+            "id": "transactional-knowledge-refresh",
+            "title": "검증·복구 가능한 지식 갱신",
+            "type": "supports"
           }
         ],
         "sources": [],
         "period": {
           "start": "2026-03",
-          "end": "2026-06"
+          "end": "2026-10"
         },
         "visibility": "public",
         "publicOnly": true,
         "sourcePath": "08_public/portfolio/nodes/cross-device-handoff-system.md",
-        "lastUpdated": "2026-06-09",
-        "body": "여러 컴퓨터와 여러 AI 도구를 쓰면 작업 위치보다 이어받는 기준이 더 중요해진다.\n\n원본 자료, 실행 상태, 임시 파일, 작업 지침, 핸드오프 문서를 분리하면 다른 환경에서도 작업을 다시 시작하기 쉽다.\n\n이 노드는 실제 로컬 경로와 민감한 설정 없이 운영 구조만 공개한다.",
-        "searchText": "집과 회사 작업 연속성 workflow operations second-brain handoff 여러 pc와 여러 ai 도구 사이에서 작업을 이어가기 위해 원본, 상태, 캐시, 실행 지침, 핸드오프 문서를 분리하는 운영 방식이다. handoff multi-device continuity workspace-routing second brain search 구조 시행착오 중심 작업 히스토리 공개/비공개 지식 분리 여러 컴퓨터와 여러 ai 도구를 쓰면 작업 위치보다 이어받는 기준이 더 중요해진다.\n\n원본 자료, 실행 상태, 임시 파일, 작업 지침, 핸드오프 문서를 분리하면 다른 환경에서도 작업을 다시 시작하기 쉽다.\n\n이 노드는 실제 로컬 경로와 민감한 설정 없이 운영 구조만 공개한다."
+        "lastUpdated": "2026-10-29",
+        "body": "목표는 회사와 집, 여러 AI 도구를 오가더라도 같은 대화 세션이나 한 컴퓨터의 실행 상태에 의존하지 않고 작업을 이어가는 것이었다.\n\n시행착오는 동기화 폴더에 실행 캐시와 임시 산출물까지 넣으면 충돌과 부분 동기화가 생기고, 로컬 작업본만 남기면 다른 컴퓨터에서 변경 내용과 다음 행동을 복원하기 어렵다는 점이었다. 중간 저장을 곧바로 배포나 완료로 해석하는 문제도 있었다.\n\n개선 과정에서는 지속할 원본과 핸드오프만 공유 작업공간에 두고, 실행 캐시·로그·브라우저 상태·의존성은 각 컴퓨터의 임시 영역에 둔다. 의미 있는 작업 경계에서는 변경 경로, 결정, 검증, 남은 작업을 기존 hot handoff에 갱신한다. 충돌로 공유 작업공간에 안전하게 적용할 수 없으면 필요한 비밀 제외 변경과 기준 버전만 별도 복구 지점에 남긴다. 중간 체크포인트는 저장과 인계를 의미할 뿐 commit, push, deploy를 자동 승인하지 않는다.\n\n결과는 다른 컴퓨터나 새 AI 세션에서도 현재 상태와 정확한 다음 작업을 문서에서 복원할 수 있는 연속성 구조다. 공개 노드에는 실제 로컬 경로, 계정 설정과 복구 파일을 포함하지 않는다.\n\n재사용 가능한 원칙은 멀티 디바이스 작업의 핵심이 동일한 세션을 유지하는 것이 아니라, 지속할 파일과 일시적인 실행 상태를 분리하고 검증 가능한 체크포인트를 남기는 데 있다는 점이다.",
+        "searchText": "집과 회사 작업 연속성 workflow operations second-brain handoff 여러 pc와 ai 도구 사이에서 작업을 이어가기 위해 원본, 실행 상태, 임시 산출물, 핸드오프와 중간 체크포인트를 분리하는 운영 방식이다. handoff multi-device continuity workspace-routing checkpoint second brain search 구조 시행착오 중심 작업 히스토리 공개/비공개 지식 분리 검증·복구 가능한 지식 갱신 목표는 회사와 집, 여러 ai 도구를 오가더라도 같은 대화 세션이나 한 컴퓨터의 실행 상태에 의존하지 않고 작업을 이어가는 것이었다.\n\n시행착오는 동기화 폴더에 실행 캐시와 임시 산출물까지 넣으면 충돌과 부분 동기화가 생기고, 로컬 작업본만 남기면 다른 컴퓨터에서 변경 내용과 다음 행동을 복원하기 어렵다는 점이었다. 중간 저장을 곧바로 배포나 완료로 해석하는 문제도 있었다.\n\n개선 과정에서는 지속할 원본과 핸드오프만 공유 작업공간에 두고, 실행 캐시·로그·브라우저 상태·의존성은 각 컴퓨터의 임시 영역에 둔다. 의미 있는 작업 경계에서는 변경 경로, 결정, 검증, 남은 작업을 기존 hot handoff에 갱신한다. 충돌로 공유 작업공간에 안전하게 적용할 수 없으면 필요한 비밀 제외 변경과 기준 버전만 별도 복구 지점에 남긴다. 중간 체크포인트는 저장과 인계를 의미할 뿐 commit, push, deploy를 자동 승인하지 않는다.\n\n결과는 다른 컴퓨터나 새 ai 세션에서도 현재 상태와 정확한 다음 작업을 문서에서 복원할 수 있는 연속성 구조다. 공개 노드에는 실제 로컬 경로, 계정 설정과 복구 파일을 포함하지 않는다.\n\n재사용 가능한 원칙은 멀티 디바이스 작업의 핵심이 동일한 세션을 유지하는 것이 아니라, 지속할 파일과 일시적인 실행 상태를 분리하고 검증 가능한 체크포인트를 남기는 데 있다는 점이다."
       },
       {
         "id": "ai-workflow-career-positioning",
@@ -1724,19 +1730,644 @@ window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
         "lastUpdated": "2026-06-11",
         "body": "메리츠 지점장 관리 대시보드 목업은 후보자 관리, 지점원 관리, 계약/서류 후속 확인, 문구 자동화를 한 화면에서 처리하기 위해 만든 업무형 운영 도구를 공개 가능한 형태로 재구성한 것이다.\n\n원본 업무 도구의 디자인과 화면 흐름은 유지했다. 다만 공개 버전에서는 후보자명, 지점원명, 고객 이름, 배양코드, 위촉코드, 연락처, 상담 내용, 수기 메모, 상품/내용을 모두 더미 값으로 바꾸었다. 진행, 합격, 위촉, 희망시험, 경과, 구분, 차월, 상태, 전략구분, 진행단계, 최신수정일처럼 업무 흐름을 설명하는 값은 화면 구조 이해를 위해 유지했다.\n\n구현 방식은 원본 VM이나 원본 업무 자료에 연결하지 않는 정적 목업이다. 공개 페이지의 API 요청은 브라우저 안의 더미 데이터 라우터가 응답하며, 자료 새로 읽기, 메모 저장, 지점원 정보 수정, 재터치 처리, 문서 열기 같은 동작은 실제 저장이나 파일 접근 없이 공개 제한 메시지만 보여준다.\n\n이 목업의 목적은 보험 업무 데이터를 공개하는 것이 아니라, 실제 운영자가 후보자 상태, 지점원 상태, 후속 확인 대상을 빠르게 판단하도록 대시보드를 설계한 방식과 공개/비공개 분리 기준을 보여주는 것이다.",
         "searchText": "메리츠 지점장 관리 대시보드 목업 case insurance dashboard workflow portfolio 후보자, 지점원, 계약/서류 후속 관리를 한 화면에서 판단하기 위해 만든 업무형 대시보드의 공개용 목업이다. 디자인 구조는 유지하고 개인 식별 값과 저장 동작은 공개 제한 처리했다. meritz dashboard insurance workflow public-demo 다음 행동 중심 운영 대시보드 지점 온보딩 workflow 공개/비공개 지식 분리 고객 요구사항 분석 현업 문제를 ai agent 워크플로우로 전환하는 방식 메리츠 지점장 관리 대시보드 목업은 후보자 관리, 지점원 관리, 계약/서류 후속 확인, 문구 자동화를 한 화면에서 처리하기 위해 만든 업무형 운영 도구를 공개 가능한 형태로 재구성한 것이다.\n\n원본 업무 도구의 디자인과 화면 흐름은 유지했다. 다만 공개 버전에서는 후보자명, 지점원명, 고객 이름, 배양코드, 위촉코드, 연락처, 상담 내용, 수기 메모, 상품/내용을 모두 더미 값으로 바꾸었다. 진행, 합격, 위촉, 희망시험, 경과, 구분, 차월, 상태, 전략구분, 진행단계, 최신수정일처럼 업무 흐름을 설명하는 값은 화면 구조 이해를 위해 유지했다.\n\n구현 방식은 원본 vm이나 원본 업무 자료에 연결하지 않는 정적 목업이다. 공개 페이지의 api 요청은 브라우저 안의 더미 데이터 라우터가 응답하며, 자료 새로 읽기, 메모 저장, 지점원 정보 수정, 재터치 처리, 문서 열기 같은 동작은 실제 저장이나 파일 접근 없이 공개 제한 메시지만 보여준다.\n\n이 목업의 목적은 보험 업무 데이터를 공개하는 것이 아니라, 실제 운영자가 후보자 상태, 지점원 상태, 후속 확인 대상을 빠르게 판단하도록 대시보드를 설계한 방식과 공개/비공개 분리 기준을 보여주는 것이다."
+      },
+      {
+        "id": "okf-compatible-knowledge-layer",
+        "title": "OKF 호환 지식 운영 계층",
+        "type": "tool",
+        "domains": [
+          "second-brain",
+          "knowledge-management",
+          "ai-agent"
+        ],
+        "summary": "기존 LLM Wiki와 프로젝트별 원본 체계를 유지하면서, 여러 AI Agent가 같은 지식을 읽을 수 있도록 메타데이터·내보내기·검증 계층을 추가한 구조다.",
+        "tags": [
+          "okf",
+          "knowledge-graph",
+          "metadata",
+          "interoperability",
+          "agent-readable"
+        ],
+        "relatedNodes": [
+          {
+            "id": "second-brain-search",
+            "title": "Second Brain Search 구조",
+            "type": "extends"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "requires"
+          },
+          {
+            "id": "cross-device-handoff-system",
+            "title": "집과 회사 작업 연속성",
+            "type": "supports"
+          },
+          {
+            "id": "transactional-knowledge-refresh",
+            "title": "검증·복구 가능한 지식 갱신",
+            "type": "requires"
+          },
+          {
+            "id": "work-history-trial-error-log",
+            "title": "시행착오 중심 작업 히스토리",
+            "type": "derived-from"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Open Knowledge Format 소개",
+            "platform": "GOOGLE CLOUD",
+            "url": "https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing"
+          },
+          {
+            "label": "OKF 공개 규격",
+            "platform": "GITHUB",
+            "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"
+          }
+        ],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/okf-compatible-knowledge-layer.md",
+        "lastUpdated": "2026-07-13",
+        "body": "목표는 기존 Second Brain을 새로운 규격으로 전면 교체하는 것이 아니라, 프로젝트별 원본 문서와 LLM Wiki 구조를 유지하면서 여러 AI Agent가 같은 지식을 안정적으로 읽게 만드는 것이었다.\n\n처음 구조는 사람이 문서를 찾아 읽는 데에는 충분했지만, 문서 유형, 최신성, 공개 범위, 원본과 생성 사본의 관계를 기계적으로 판별하기 어려웠다. 같은 내용을 원본과 내보내기 사본이 함께 담으면 그래프에서 중복 노드가 생기는 문제도 있었다.\n\n이를 개선하기 위해 문서 유형, 상태, 공개 범위, 작업 영역, 검증일을 공통 메타데이터로 정의하고, 원본과 생성 사본을 같은 지식으로 묶는 canonical identity를 도입했다. private 지식과 public 지식은 별도 내보내기 계층으로 분리하고, 공개 자료는 승인 목록과 검증을 모두 통과해야 생성되도록 구성했다.\n\n결과적으로 프로젝트 원본은 실행 기준으로 남고, Second Brain은 라우터와 요약 계층, OKF 호환 번들은 AI Agent가 읽는 공통 형식, GUI는 이를 탐색하는 소비자 역할로 분리됐다. 새로운 도구를 추가하더라도 원본을 복사하거나 전체 저장소를 다시 설계하지 않고 연결할 수 있다.\n\n재사용 가능한 원칙은 지식 시스템의 핵심이 문서 수가 아니라 권한 순서, 지식의 고유 식별자, 공개 경계, 검증 가능한 생성 과정이라는 점이다.",
+        "searchText": "okf 호환 지식 운영 계층 tool second-brain knowledge-management ai-agent 기존 llm wiki와 프로젝트별 원본 체계를 유지하면서, 여러 ai agent가 같은 지식을 읽을 수 있도록 메타데이터·내보내기·검증 계층을 추가한 구조다. okf knowledge-graph metadata interoperability agent-readable second brain search 구조 공개/비공개 지식 분리 집과 회사 작업 연속성 검증·복구 가능한 지식 갱신 시행착오 중심 작업 히스토리 목표는 기존 second brain을 새로운 규격으로 전면 교체하는 것이 아니라, 프로젝트별 원본 문서와 llm wiki 구조를 유지하면서 여러 ai agent가 같은 지식을 안정적으로 읽게 만드는 것이었다.\n\n처음 구조는 사람이 문서를 찾아 읽는 데에는 충분했지만, 문서 유형, 최신성, 공개 범위, 원본과 생성 사본의 관계를 기계적으로 판별하기 어려웠다. 같은 내용을 원본과 내보내기 사본이 함께 담으면 그래프에서 중복 노드가 생기는 문제도 있었다.\n\n이를 개선하기 위해 문서 유형, 상태, 공개 범위, 작업 영역, 검증일을 공통 메타데이터로 정의하고, 원본과 생성 사본을 같은 지식으로 묶는 canonical identity를 도입했다. private 지식과 public 지식은 별도 내보내기 계층으로 분리하고, 공개 자료는 승인 목록과 검증을 모두 통과해야 생성되도록 구성했다.\n\n결과적으로 프로젝트 원본은 실행 기준으로 남고, second brain은 라우터와 요약 계층, okf 호환 번들은 ai agent가 읽는 공통 형식, gui는 이를 탐색하는 소비자 역할로 분리됐다. 새로운 도구를 추가하더라도 원본을 복사하거나 전체 저장소를 다시 설계하지 않고 연결할 수 있다.\n\n재사용 가능한 원칙은 지식 시스템의 핵심이 문서 수가 아니라 권한 순서, 지식의 고유 식별자, 공개 경계, 검증 가능한 생성 과정이라는 점이다."
+      },
+      {
+        "id": "transactional-knowledge-refresh",
+        "title": "검증·복구 가능한 지식 갱신",
+        "type": "workflow",
+        "domains": [
+          "second-brain",
+          "automation",
+          "reliability"
+        ],
+        "summary": "지식 번들을 바로 덮어쓰지 않고 임시 생성, 검증, 정확한 파일 비교, 교체, 백업과 복구를 한 흐름으로 묶은 갱신 방식이다.",
+        "tags": [
+          "validation",
+          "rollback",
+          "reproducibility",
+          "cross-device",
+          "knowledge-refresh"
+        ],
+        "relatedNodes": [
+          {
+            "id": "okf-compatible-knowledge-layer",
+            "title": "OKF 호환 지식 운영 계층",
+            "type": "supports"
+          },
+          {
+            "id": "cross-device-handoff-system",
+            "title": "집과 회사 작업 연속성",
+            "type": "improves"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "requires"
+          },
+          {
+            "id": "ai-agent-quality-evaluation",
+            "title": "AI Agent 품질 평가 관점",
+            "type": "instantiates"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/transactional-knowledge-refresh.md",
+        "lastUpdated": "2026-07-13",
+        "body": "목표는 집과 회사처럼 서로 다른 환경에서도 생성된 지식 번들을 안전하게 갱신하고, 중간 실패가 발생해도 이전 정상 상태로 돌아갈 수 있게 만드는 것이었다.\n\n직접 덮어쓰기 방식은 생성 도중 일부 파일만 바뀌거나, 동기화 폴더가 부분 상태를 전파하거나, 오래된 잠금과 비정상 링크가 갱신 경계를 벗어나는 문제가 생길 수 있었다. 단순히 스크립트가 끝났다는 사실만으로는 결과가 동일한지도 증명하기 어려웠다.\n\n개선 과정에서는 동기화 폴더 밖에서 새 번들을 만들고, 계약 검사, 공개 범위 검사, 링크·메타데이터 검사와 상태 보고를 먼저 통과시켰다. 이후 파일 목록과 해시가 정확히 일치하는 준비본을 만든 뒤 한 번에 교체하고, 직전 상태는 별도 백업과 교체 직전 사본으로 이중 보호했다. 중단, 충돌, 오래된 잠금, 잘못된 링크를 의도적으로 주입하는 실패 테스트도 추가했다.\n\n결과는 특정 컴퓨터의 과거 대화에 의존하지 않고도 새 세션에서 상태를 복원하고, 동일한 지식 그래프를 다시 생성·검증할 수 있는 운영 흐름이다. 생성 시각만 달라지는 재실행에서는 실제 지식 문서가 불필요하게 변경되지 않도록 재현성도 확인했다.\n\n재사용 가능한 원칙은 자동화에서 성공 경로만 만드는 것으로는 부족하며, 검증 전 교체 금지, 원자적 교체, 복구 지점, 실패 주입, 재현성 확인까지 한 계약으로 묶어야 한다는 점이다.",
+        "searchText": "검증·복구 가능한 지식 갱신 workflow second-brain automation reliability 지식 번들을 바로 덮어쓰지 않고 임시 생성, 검증, 정확한 파일 비교, 교체, 백업과 복구를 한 흐름으로 묶은 갱신 방식이다. validation rollback reproducibility cross-device knowledge-refresh okf 호환 지식 운영 계층 집과 회사 작업 연속성 공개/비공개 지식 분리 ai agent 품질 평가 관점 목표는 집과 회사처럼 서로 다른 환경에서도 생성된 지식 번들을 안전하게 갱신하고, 중간 실패가 발생해도 이전 정상 상태로 돌아갈 수 있게 만드는 것이었다.\n\n직접 덮어쓰기 방식은 생성 도중 일부 파일만 바뀌거나, 동기화 폴더가 부분 상태를 전파하거나, 오래된 잠금과 비정상 링크가 갱신 경계를 벗어나는 문제가 생길 수 있었다. 단순히 스크립트가 끝났다는 사실만으로는 결과가 동일한지도 증명하기 어려웠다.\n\n개선 과정에서는 동기화 폴더 밖에서 새 번들을 만들고, 계약 검사, 공개 범위 검사, 링크·메타데이터 검사와 상태 보고를 먼저 통과시켰다. 이후 파일 목록과 해시가 정확히 일치하는 준비본을 만든 뒤 한 번에 교체하고, 직전 상태는 별도 백업과 교체 직전 사본으로 이중 보호했다. 중단, 충돌, 오래된 잠금, 잘못된 링크를 의도적으로 주입하는 실패 테스트도 추가했다.\n\n결과는 특정 컴퓨터의 과거 대화에 의존하지 않고도 새 세션에서 상태를 복원하고, 동일한 지식 그래프를 다시 생성·검증할 수 있는 운영 흐름이다. 생성 시각만 달라지는 재실행에서는 실제 지식 문서가 불필요하게 변경되지 않도록 재현성도 확인했다.\n\n재사용 가능한 원칙은 자동화에서 성공 경로만 만드는 것으로는 부족하며, 검증 전 교체 금지, 원자적 교체, 복구 지점, 실패 주입, 재현성 확인까지 한 계약으로 묶어야 한다는 점이다."
+      },
+      {
+        "id": "integrated-commerce-profit-settlement-dashboard",
+        "title": "통합 커머스 손익·정산 대시보드",
+        "type": "case",
+        "domains": [
+          "ecommerce",
+          "dashboard",
+          "data-modeling",
+          "operations"
+        ],
+        "summary": "판매, 매입원가, 채널 비용, 영업이익과 실제 정산 흐름을 한 화면에서 보되 서로 다른 회계 관점을 섞지 않도록 설계한 운영 대시보드다.",
+        "tags": [
+          "commerce",
+          "profitability",
+          "settlement",
+          "data-quality",
+          "dashboard"
+        ],
+        "relatedNodes": [
+          {
+            "id": "costco-dashboard-portfolio-demo",
+            "title": "코스트코 포트폴리오 대시보드 목업",
+            "type": "extends"
+          },
+          {
+            "id": "operations-dashboard-next-action",
+            "title": "다음 행동 중심 운영 대시보드",
+            "type": "instantiates"
+          },
+          {
+            "id": "fifo-inventory-cost-ledger-design",
+            "title": "FIFO 재고·원가 원장 설계",
+            "type": "requires"
+          },
+          {
+            "id": "policy-freshness-check",
+            "title": "날짜성 정책 자료 검증",
+            "type": "requires"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "applies-to"
+          },
+          {
+            "id": "work-history-trial-error-log",
+            "title": "시행착오 중심 작업 히스토리",
+            "type": "derived-from"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-08"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/integrated-commerce-profit-settlement-dashboard.md",
+        "lastUpdated": "2026-08-25",
+        "body": "목표는 판매량과 매출만 보여주는 화면을 넘어, 매입원가, 매출총이익, 채널 비용, 영업이익, 실제 정산 흐름을 한 화면에서 판단할 수 있는 운영 도구를 만드는 것이었다.\n\n시행착오는 판매 채널과 배송 방식이 하나의 차원처럼 섞이고, 원가가 연결되지 않은 판매까지 손익에 포함되며, 판매 원본과 정산 원본의 기간이 다른 상태에서 숫자가 하나로 합쳐지는 문제였다. 주문상품별 손익과 실제 현금 지급 흐름도 같은 지표로 보면 중복이나 오해가 생겼다.\n\n개선 과정에서 판매 채널과 이행 방식을 분리하고, 원가·수수료가 연결되지 않은 판매는 추정값으로 메우지 않고 예외로 표시했다. 서로 다른 원본은 공통 집계일까지 계산하며, 주문상품 손익과 현금 정산 원장을 별도 관점으로 제공했다. 동일 정산 자료는 내용 기반으로 중복을 막고, 같은 기간에 다른 내용이 들어오면 덮어쓰지 않고 중단하도록 설계했다. 취소는 삭제가 아니라 음수 이벤트로 남긴다.\n\n결과는 단순 조회 화면이 아니라, 숫자의 완전성과 기준 기간을 함께 보여주고 다음 확인 대상을 드러내는 운영 판단 도구로 확장됐다. 공개 포트폴리오에는 실제 상품, 주문, 정산 금액 없이 데이터 계약과 판단 구조만 담는다.\n\n재사용 가능한 원칙은 업무 대시보드가 모든 숫자를 하나로 합치는 화면이 아니라, 서로 다른 관점과 불완전한 연결 상태를 명시적으로 분리해 잘못된 결론을 막는 도구여야 한다는 점이다.",
+        "searchText": "통합 커머스 손익·정산 대시보드 case ecommerce dashboard data-modeling operations 판매, 매입원가, 채널 비용, 영업이익과 실제 정산 흐름을 한 화면에서 보되 서로 다른 회계 관점을 섞지 않도록 설계한 운영 대시보드다. commerce profitability settlement data-quality dashboard 코스트코 포트폴리오 대시보드 목업 다음 행동 중심 운영 대시보드 fifo 재고·원가 원장 설계 날짜성 정책 자료 검증 공개/비공개 지식 분리 시행착오 중심 작업 히스토리 목표는 판매량과 매출만 보여주는 화면을 넘어, 매입원가, 매출총이익, 채널 비용, 영업이익, 실제 정산 흐름을 한 화면에서 판단할 수 있는 운영 도구를 만드는 것이었다.\n\n시행착오는 판매 채널과 배송 방식이 하나의 차원처럼 섞이고, 원가가 연결되지 않은 판매까지 손익에 포함되며, 판매 원본과 정산 원본의 기간이 다른 상태에서 숫자가 하나로 합쳐지는 문제였다. 주문상품별 손익과 실제 현금 지급 흐름도 같은 지표로 보면 중복이나 오해가 생겼다.\n\n개선 과정에서 판매 채널과 이행 방식을 분리하고, 원가·수수료가 연결되지 않은 판매는 추정값으로 메우지 않고 예외로 표시했다. 서로 다른 원본은 공통 집계일까지 계산하며, 주문상품 손익과 현금 정산 원장을 별도 관점으로 제공했다. 동일 정산 자료는 내용 기반으로 중복을 막고, 같은 기간에 다른 내용이 들어오면 덮어쓰지 않고 중단하도록 설계했다. 취소는 삭제가 아니라 음수 이벤트로 남긴다.\n\n결과는 단순 조회 화면이 아니라, 숫자의 완전성과 기준 기간을 함께 보여주고 다음 확인 대상을 드러내는 운영 판단 도구로 확장됐다. 공개 포트폴리오에는 실제 상품, 주문, 정산 금액 없이 데이터 계약과 판단 구조만 담는다.\n\n재사용 가능한 원칙은 업무 대시보드가 모든 숫자를 하나로 합치는 화면이 아니라, 서로 다른 관점과 불완전한 연결 상태를 명시적으로 분리해 잘못된 결론을 막는 도구여야 한다는 점이다."
+      },
+      {
+        "id": "fifo-inventory-cost-ledger-design",
+        "title": "FIFO 재고·원가 원장 설계",
+        "type": "scenario",
+        "domains": [
+          "ecommerce",
+          "data-modeling",
+          "accounting",
+          "operations"
+        ],
+        "summary": "여러 판매 채널이 공유하는 재고의 원가를 한 번씩 배분하고, 재결제·묶음 매입·반품을 추적하는 FIFO 원장 설계와 적용 사례다.",
+        "tags": [
+          "fifo",
+          "inventory",
+          "cost-ledger",
+          "exceptions",
+          "event-identity",
+          "unit-conversion"
+        ],
+        "relatedNodes": [
+          {
+            "id": "integrated-commerce-profit-settlement-dashboard",
+            "title": "통합 커머스 손익·정산 대시보드",
+            "type": "supports"
+          },
+          {
+            "id": "operations-dashboard-next-action",
+            "title": "다음 행동 중심 운영 대시보드",
+            "type": "improves"
+          },
+          {
+            "id": "work-history-trial-error-log",
+            "title": "시행착오 중심 작업 히스토리",
+            "type": "derived-from"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "applies-to"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-08",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/fifo-inventory-cost-ledger-design.md",
+        "lastUpdated": "2026-12-10",
+        "body": "목표는 여러 판매 채널이 같은 실물 재고를 공유하는 환경에서 매입 lot을 한 번만 배분하고, 판매와 반품의 원가 흐름을 추적 가능한 원장으로 설계하는 것이었다.\n\n시행착오 가능성은 채널마다 별도 원가 pool을 만들면 같은 재고가 중복 배분되고, 이미 소진된 lot의 매입 반품이 발생했을 때 과거 판매 원가를 다시 쓰면 마감된 기간의 손익이 바뀐다는 점이었다. 잠정 판매와 확정 판매, 서로 다른 원본에 나타난 같은 사건도 식별자가 없으면 이중 반영될 수 있다.\n\n개선 설계는 하나의 공유 FIFO 원장을 중심으로 확정·잠정 판매 상태와 사건 식별자를 유지한다. 소진된 lot의 반품 차이는 과거 판매를 수정하는 대신 반품이 발생한 기간의 조정으로 남긴다. lot, 상품 연결, 중복 사건, 고객 반품이 불명확하면 임의 추정하지 않고 예외 목록으로 보낸다.\n\n후속 작업에서는 취소 후 재결제를 원매입일에 연결하고, 품목 할인과 주문 할인을 구분해 실결제액과 대사했다. 묶음 매입은 확인된 판매 옵션 단위로 환산했다. 확인된 FIFO 원가는 일부 현금 정산 손익 산정에 반영됐으며, 새로 추가된 판매 채널까지 포함하는 전체 손익 통합은 진행 중이다.\n\n재사용 가능한 원칙은 원가 원장이 평균값을 채우는 계산기가 아니라, 사건의 순서와 정체성을 보존하고 설명할 수 없는 항목을 예외로 남기는 감사 가능한 기록이어야 한다는 점이다.",
+        "searchText": "fifo 재고·원가 원장 설계 scenario ecommerce data-modeling accounting operations 여러 판매 채널이 공유하는 재고의 원가를 한 번씩 배분하고, 재결제·묶음 매입·반품을 추적하는 fifo 원장 설계와 적용 사례다. fifo inventory cost-ledger exceptions event-identity unit-conversion 통합 커머스 손익·정산 대시보드 다음 행동 중심 운영 대시보드 시행착오 중심 작업 히스토리 공개/비공개 지식 분리 목표는 여러 판매 채널이 같은 실물 재고를 공유하는 환경에서 매입 lot을 한 번만 배분하고, 판매와 반품의 원가 흐름을 추적 가능한 원장으로 설계하는 것이었다.\n\n시행착오 가능성은 채널마다 별도 원가 pool을 만들면 같은 재고가 중복 배분되고, 이미 소진된 lot의 매입 반품이 발생했을 때 과거 판매 원가를 다시 쓰면 마감된 기간의 손익이 바뀐다는 점이었다. 잠정 판매와 확정 판매, 서로 다른 원본에 나타난 같은 사건도 식별자가 없으면 이중 반영될 수 있다.\n\n개선 설계는 하나의 공유 fifo 원장을 중심으로 확정·잠정 판매 상태와 사건 식별자를 유지한다. 소진된 lot의 반품 차이는 과거 판매를 수정하는 대신 반품이 발생한 기간의 조정으로 남긴다. lot, 상품 연결, 중복 사건, 고객 반품이 불명확하면 임의 추정하지 않고 예외 목록으로 보낸다.\n\n후속 작업에서는 취소 후 재결제를 원매입일에 연결하고, 품목 할인과 주문 할인을 구분해 실결제액과 대사했다. 묶음 매입은 확인된 판매 옵션 단위로 환산했다. 확인된 fifo 원가는 일부 현금 정산 손익 산정에 반영됐으며, 새로 추가된 판매 채널까지 포함하는 전체 손익 통합은 진행 중이다.\n\n재사용 가능한 원칙은 원가 원장이 평균값을 채우는 계산기가 아니라, 사건의 순서와 정체성을 보존하고 설명할 수 없는 항목을 예외로 남기는 감사 가능한 기록이어야 한다는 점이다."
+      },
+      {
+        "id": "insurance-partner-education-portal",
+        "title": "보험 파트너 교육 포털",
+        "type": "case",
+        "domains": [
+          "insurance",
+          "education",
+          "mobile",
+          "workflow"
+        ],
+        "summary": "관리자용 운영 화면과 분리해, 시험 이후 온보딩·필수교육·상황 중심 상품 학습을 모바일에서 이어가도록 만든 교육 포털이다.",
+        "tags": [
+          "insurance",
+          "onboarding",
+          "education",
+          "mobile-portal",
+          "content-design"
+        ],
+        "relatedNodes": [
+          {
+            "id": "meritz-dashboard-portfolio-demo",
+            "title": "메리츠 지점장 관리 대시보드 목업",
+            "type": "extends"
+          },
+          {
+            "id": "branch-onboarding-workflow",
+            "title": "지점 온보딩 Workflow",
+            "type": "instantiates"
+          },
+          {
+            "id": "education-visual-onboarding",
+            "title": "초보자 교육 시각화",
+            "type": "improves"
+          },
+          {
+            "id": "mobile-cardnews-production-workflow",
+            "title": "모바일 카드뉴스 제작 워크플로우",
+            "type": "requires"
+          },
+          {
+            "id": "policy-freshness-check",
+            "title": "날짜성 정책 자료 검증",
+            "type": "requires"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "applies-to"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-06",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/insurance-partner-education-portal.md",
+        "lastUpdated": "2026-07-03",
+        "body": "목표는 시험 합격 이후의 온보딩과 필수교육을 모바일에서 이어가되, 관리자용 후보자·계약 관리 화면과 교육 대상자의 화면을 분리하는 것이었다.\n\n처음에는 기존 관리 화면 안에 교육 정보를 함께 넣을 수 있었지만, 운영 데이터와 교육 콘텐츠의 목적이 다르고 공개 범위도 달랐다. 상품 목록을 외우게 하는 방식 역시 실제 상담 상황에서 무엇을 먼저 확인해야 하는지 연결하기 어려웠다.\n\n개선 과정에서 교육 포털을 별도 모바일 영역으로 분리하고, 시험 이후 진행 절차와 필수교육을 단계별 카드로 구성했다. 상품명보다 고객 상황에서 출발해 관련 상품군과 보장 빈칸으로 연결하는 학습 구조를 적용했으며, 신입과 경력 기준은 해당자에게 필요한 흐름만 보이도록 분기했다. 약관, 한도, 제도처럼 바뀌는 내용은 화면에 고정하지 않고 최신 원본을 확인한 뒤 반영하도록 경계를 뒀다.\n\n결과는 관리자용 운영 도구를 건드리지 않으면서 파트너 교육 흐름을 확장한 모바일 포털이다. 원본 작업 기록 기준으로 화면 스크립트와 서버 검증, 모바일 폭에서의 가로 넘침 확인을 통과했다. 공개 노드에는 개인별 진행 상태, 내부 교육자료, 보상 체계와 영업 실데이터를 포함하지 않는다.\n\n재사용 가능한 원칙은 교육형 업무 도구가 정보를 많이 보여주는 화면이 아니라, 사용자의 현재 단계와 실제 상황을 기준으로 다음 학습 행동을 줄여주는 구조여야 한다는 점이다.",
+        "searchText": "보험 파트너 교육 포털 case insurance education mobile workflow 관리자용 운영 화면과 분리해, 시험 이후 온보딩·필수교육·상황 중심 상품 학습을 모바일에서 이어가도록 만든 교육 포털이다. insurance onboarding education mobile-portal content-design 메리츠 지점장 관리 대시보드 목업 지점 온보딩 workflow 초보자 교육 시각화 모바일 카드뉴스 제작 워크플로우 날짜성 정책 자료 검증 공개/비공개 지식 분리 목표는 시험 합격 이후의 온보딩과 필수교육을 모바일에서 이어가되, 관리자용 후보자·계약 관리 화면과 교육 대상자의 화면을 분리하는 것이었다.\n\n처음에는 기존 관리 화면 안에 교육 정보를 함께 넣을 수 있었지만, 운영 데이터와 교육 콘텐츠의 목적이 다르고 공개 범위도 달랐다. 상품 목록을 외우게 하는 방식 역시 실제 상담 상황에서 무엇을 먼저 확인해야 하는지 연결하기 어려웠다.\n\n개선 과정에서 교육 포털을 별도 모바일 영역으로 분리하고, 시험 이후 진행 절차와 필수교육을 단계별 카드로 구성했다. 상품명보다 고객 상황에서 출발해 관련 상품군과 보장 빈칸으로 연결하는 학습 구조를 적용했으며, 신입과 경력 기준은 해당자에게 필요한 흐름만 보이도록 분기했다. 약관, 한도, 제도처럼 바뀌는 내용은 화면에 고정하지 않고 최신 원본을 확인한 뒤 반영하도록 경계를 뒀다.\n\n결과는 관리자용 운영 도구를 건드리지 않으면서 파트너 교육 흐름을 확장한 모바일 포털이다. 원본 작업 기록 기준으로 화면 스크립트와 서버 검증, 모바일 폭에서의 가로 넘침 확인을 통과했다. 공개 노드에는 개인별 진행 상태, 내부 교육자료, 보상 체계와 영업 실데이터를 포함하지 않는다.\n\n재사용 가능한 원칙은 교육형 업무 도구가 정보를 많이 보여주는 화면이 아니라, 사용자의 현재 단계와 실제 상황을 기준으로 다음 학습 행동을 줄여주는 구조여야 한다는 점이다."
+      },
+      {
+        "id": "mobile-cardnews-production-workflow",
+        "title": "모바일 카드뉴스 제작 워크플로우",
+        "type": "workflow",
+        "domains": [
+          "education",
+          "content",
+          "automation",
+          "mobile"
+        ],
+        "summary": "검토 가능한 원고 데이터를 기준으로 카드별 HTML과 이미지를 재생성하고, 모바일 가독성과 최신성 경계를 확인하는 콘텐츠 제작 흐름이다.",
+        "tags": [
+          "cardnews",
+          "json",
+          "html",
+          "rendering",
+          "mobile-qa"
+        ],
+        "relatedNodes": [
+          {
+            "id": "insurance-partner-education-portal",
+            "title": "보험 파트너 교육 포털",
+            "type": "supports"
+          },
+          {
+            "id": "education-visual-onboarding",
+            "title": "초보자 교육 시각화",
+            "type": "instantiates"
+          },
+          {
+            "id": "prompt-library-ecommerce-detail-pages",
+            "title": "이커머스 상세페이지 Prompt Library",
+            "type": "related-to"
+          },
+          {
+            "id": "policy-freshness-check",
+            "title": "날짜성 정책 자료 검증",
+            "type": "requires"
+          },
+          {
+            "id": "ai-agent-quality-evaluation",
+            "title": "AI Agent 품질 평가 관점",
+            "type": "supports"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/mobile-cardnews-production-workflow.md",
+        "lastUpdated": "2026-07-03",
+        "body": "목표는 교육 내용을 매번 수작업으로 배치하지 않고, 사람이 검토할 수 있는 원고 데이터를 기준으로 모바일 카드뉴스를 반복 생성하는 것이었다.\n\n시행착오는 긴 설명을 이미지 안에 넣으면 작은 화면에서 읽기 어렵고, 약관·금액·상품 조건처럼 바뀌는 내용을 이미지에 고정하면 수정과 검증이 어려워진다는 점이었다. 무인 자동 생성은 보험·금융 교육 문구의 검수 책임과도 맞지 않았다.\n\n개선 과정에서는 원고를 카드 단위의 구조화된 데이터로 작성하고, 문구를 먼저 검토한 뒤 필요한 이미지를 연결해 HTML 또는 PNG로 렌더하도록 분리했다. 한 묶음은 짧은 카드 흐름으로 제한하고, 이미지는 가로형 프레임과 contain 기준을 사용한다. 긴 설명과 시간에 따라 바뀌는 정보는 이미지가 아니라 포털의 텍스트 계층에 둔다. 마지막에는 모바일 화면에서 글자 잘림, 이미지 겹침, 과밀도를 확인한다.\n\n결과는 원고, 이미지 자산, 렌더 결과를 분리해 수정과 재생성이 가능한 제작 도구다. 확정된 산출물만 교육 포털에 연결하며, 내부 시책·수수료·개인별 운영 정보는 카드 문구와 이미지에서 제외한다.\n\n재사용 가능한 원칙은 생성 자동화보다 검토 가능한 입력, 재생성 가능한 출력, 최신성에 따른 표현 계층 분리, 실제 사용 화면에서의 품질 확인이 먼저라는 점이다.",
+        "searchText": "모바일 카드뉴스 제작 워크플로우 workflow education content automation mobile 검토 가능한 원고 데이터를 기준으로 카드별 html과 이미지를 재생성하고, 모바일 가독성과 최신성 경계를 확인하는 콘텐츠 제작 흐름이다. cardnews json html rendering mobile-qa 보험 파트너 교육 포털 초보자 교육 시각화 이커머스 상세페이지 prompt library 날짜성 정책 자료 검증 ai agent 품질 평가 관점 목표는 교육 내용을 매번 수작업으로 배치하지 않고, 사람이 검토할 수 있는 원고 데이터를 기준으로 모바일 카드뉴스를 반복 생성하는 것이었다.\n\n시행착오는 긴 설명을 이미지 안에 넣으면 작은 화면에서 읽기 어렵고, 약관·금액·상품 조건처럼 바뀌는 내용을 이미지에 고정하면 수정과 검증이 어려워진다는 점이었다. 무인 자동 생성은 보험·금융 교육 문구의 검수 책임과도 맞지 않았다.\n\n개선 과정에서는 원고를 카드 단위의 구조화된 데이터로 작성하고, 문구를 먼저 검토한 뒤 필요한 이미지를 연결해 html 또는 png로 렌더하도록 분리했다. 한 묶음은 짧은 카드 흐름으로 제한하고, 이미지는 가로형 프레임과 contain 기준을 사용한다. 긴 설명과 시간에 따라 바뀌는 정보는 이미지가 아니라 포털의 텍스트 계층에 둔다. 마지막에는 모바일 화면에서 글자 잘림, 이미지 겹침, 과밀도를 확인한다.\n\n결과는 원고, 이미지 자산, 렌더 결과를 분리해 수정과 재생성이 가능한 제작 도구다. 확정된 산출물만 교육 포털에 연결하며, 내부 시책·수수료·개인별 운영 정보는 카드 문구와 이미지에서 제외한다.\n\n재사용 가능한 원칙은 생성 자동화보다 검토 가능한 입력, 재생성 가능한 출력, 최신성에 따른 표현 계층 분리, 실제 사용 화면에서의 품질 확인이 먼저라는 점이다."
+      },
+      {
+        "id": "evidence-based-marketplace-sourcing",
+        "title": "근거 기반 멀티마켓 소싱",
+        "type": "case",
+        "domains": [
+          "ecommerce",
+          "sourcing",
+          "data-quality",
+          "operations"
+        ],
+        "summary": "국내 구매 후보와 여러 재판매 마켓을 비교할 때 상품 정체성, 실행 상태, 구매 판정, 근거 최신성을 분리해 판단하는 소싱 방식이다.",
+        "tags": [
+          "sourcing",
+          "product-identity",
+          "evidence",
+          "marketplace",
+          "exceptions"
+        ],
+        "relatedNodes": [
+          {
+            "id": "global-commerce-regulation-margin",
+            "title": "해외판매 규정과 마진 동시 검토",
+            "type": "extends"
+          },
+          {
+            "id": "brand-channel-validation",
+            "title": "브랜드 자산의 채널 검증",
+            "type": "requires"
+          },
+          {
+            "id": "policy-freshness-check",
+            "title": "날짜성 정책 자료 검증",
+            "type": "requires"
+          },
+          {
+            "id": "operations-dashboard-next-action",
+            "title": "다음 행동 중심 운영 대시보드",
+            "type": "instantiates"
+          },
+          {
+            "id": "work-history-trial-error-log",
+            "title": "시행착오 중심 작업 히스토리",
+            "type": "derived-from"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-10",
+          "end": "2026-11"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/evidence-based-marketplace-sourcing.md",
+        "lastUpdated": "2026-11-12",
+        "body": "목표는 국내 구매 후보와 여러 재판매 마켓의 수요·가격·정산 조건을 비교하면서, 같은 상품과 옵션을 보고 있는지 먼저 증명하는 소싱 도구를 만드는 것이었다.\n\n시행착오는 상품명과 색상명만 비교하면 다른 지역판이나 세트 구성이 섞이고, 예상 수요를 실제 판매처럼 해석하거나 조회 실패를 품절로 처리하면 잘못된 구매 판단이 만들어진다는 점이었다. 과거에 저장한 판정과 현재 가격의 유효성도 하나의 상태로 표현하기 어려웠다.\n\n개선 과정에서는 공식 제조사 전체 품번과 원본 옵션을 상품 연결의 출발점으로 삼았다. 브랜드, 지역, 구성, 사이즈는 별도로 확인한다. 실행 성공, 명시적 미발견, 접근 제한, 시간 초과를 구분하고, 구매 판정과 근거가 확인된 시점도 독립 상태로 관리한다. 실제 판매 근거와 예상 수요, 확정 품절과 미확인, 현재 가격과 만료된 가격을 같은 값으로 합치지 않는다.\n\n결과는 단순한 최저가 검색이 아니라, 어떤 근거로 비교했고 무엇이 아직 불확실한지 설명하는 소싱 판정 흐름으로 확장됐다. 공개 노드에는 실제 상품, 가격, 계정, 구매 내역과 운영 설정을 포함하지 않는다.\n\n재사용 가능한 원칙은 자동 소싱에서 추천 결과보다 먼저 상품 정체성, 실행 결과, 판정, 근거 최신성을 분리해야 잘못된 자동 구매 신호를 막을 수 있다는 점이다.",
+        "searchText": "근거 기반 멀티마켓 소싱 case ecommerce sourcing data-quality operations 국내 구매 후보와 여러 재판매 마켓을 비교할 때 상품 정체성, 실행 상태, 구매 판정, 근거 최신성을 분리해 판단하는 소싱 방식이다. sourcing product-identity evidence marketplace exceptions 해외판매 규정과 마진 동시 검토 브랜드 자산의 채널 검증 날짜성 정책 자료 검증 다음 행동 중심 운영 대시보드 시행착오 중심 작업 히스토리 목표는 국내 구매 후보와 여러 재판매 마켓의 수요·가격·정산 조건을 비교하면서, 같은 상품과 옵션을 보고 있는지 먼저 증명하는 소싱 도구를 만드는 것이었다.\n\n시행착오는 상품명과 색상명만 비교하면 다른 지역판이나 세트 구성이 섞이고, 예상 수요를 실제 판매처럼 해석하거나 조회 실패를 품절로 처리하면 잘못된 구매 판단이 만들어진다는 점이었다. 과거에 저장한 판정과 현재 가격의 유효성도 하나의 상태로 표현하기 어려웠다.\n\n개선 과정에서는 공식 제조사 전체 품번과 원본 옵션을 상품 연결의 출발점으로 삼았다. 브랜드, 지역, 구성, 사이즈는 별도로 확인한다. 실행 성공, 명시적 미발견, 접근 제한, 시간 초과를 구분하고, 구매 판정과 근거가 확인된 시점도 독립 상태로 관리한다. 실제 판매 근거와 예상 수요, 확정 품절과 미확인, 현재 가격과 만료된 가격을 같은 값으로 합치지 않는다.\n\n결과는 단순한 최저가 검색이 아니라, 어떤 근거로 비교했고 무엇이 아직 불확실한지 설명하는 소싱 판정 흐름으로 확장됐다. 공개 노드에는 실제 상품, 가격, 계정, 구매 내역과 운영 설정을 포함하지 않는다.\n\n재사용 가능한 원칙은 자동 소싱에서 추천 결과보다 먼저 상품 정체성, 실행 결과, 판정, 근거 최신성을 분리해야 잘못된 자동 구매 신호를 막을 수 있다는 점이다."
+      },
+      {
+        "id": "settlement-source-precedence",
+        "title": "정산 원본 우선순위와 잠정 상태",
+        "type": "workflow",
+        "domains": [
+          "ecommerce",
+          "accounting",
+          "data-quality",
+          "dashboard"
+        ],
+        "summary": "확정 리포트가 책임지는 범위만 대체하고, 정산과 원가가 확인된 손익을 잠정 판매 및 계산 불가 금액과 구분하는 기준이다.",
+        "tags": [
+          "settlement",
+          "source-precedence",
+          "provisional",
+          "recognition-date",
+          "reconciliation",
+          "subtotal",
+          "missing-fees"
+        ],
+        "relatedNodes": [
+          {
+            "id": "integrated-commerce-profit-settlement-dashboard",
+            "title": "통합 커머스 손익·정산 대시보드",
+            "type": "improves"
+          },
+          {
+            "id": "fifo-inventory-cost-ledger-design",
+            "title": "FIFO 재고·원가 원장 설계",
+            "type": "requires"
+          },
+          {
+            "id": "operations-dashboard-next-action",
+            "title": "다음 행동 중심 운영 대시보드",
+            "type": "supports"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "applies-to"
+          },
+          {
+            "id": "work-history-trial-error-log",
+            "title": "시행착오 중심 작업 히스토리",
+            "type": "derived-from"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-08",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/settlement-source-precedence.md",
+        "lastUpdated": "2026-12-10",
+        "body": "목표는 판매 API와 실제 정산 리포트가 서로 다른 시점과 범위를 보여줄 때, 확정값과 잠정값을 섞지 않고 손익과 현금 흐름을 이어가는 것이었다.\n\n시행착오는 최신 정산 파일이 들어왔다는 이유로 전체 판매 데이터를 대체하면 다른 판매 방식의 정상 행까지 사라지고, 아직 정산 범위에 포함되지 않은 판매가 누락되는 문제였다. 발생일과 매출 인식일을 하나로 취급하면 취소와 지급 흐름의 기간도 왜곡됐다.\n\n개선 과정에서는 확정 리포트가 실제로 포함하는 판매 방식과 인식일 구간만 대체한다. 범위 밖의 판매는 삭제하지 않고 잠정 상태로 유지하며, 주문상품 손익과 현금 지급 원장은 서로 다른 관점으로 계산한다. 중복 자료와 같은 기간의 상충 자료는 조용히 덮어쓰지 않고 중단하거나 예외로 보낸다.\n\n현금 정산의 확정 손익 소계에는 정산이 확정되고 FIFO 원가와 필요한 비용을 확인해 계산할 수 있는 건만 합산한다. 명시적으로 0인 수수료는 0으로 보존하고 값이 빠진 수수료는 미확인으로 남긴다. 잠정 판매가 포함된 집계 기간은 확정 소계에서 제외하고, 미확정 범위의 규모는 순매출로 따로 표시한다.\n\n결과는 숫자를 하나로 맞추는 화면이 아니라, 어떤 원본이 어느 범위를 확정했고 무엇이 아직 잠정인지 설명할 수 있는 정산 데이터 계약이 됐다. 공개 노드에는 실제 주문 행, 정산 금액과 원본 파일을 포함하지 않는다.\n\n재사용 가능한 원칙은 더 신뢰할 수 있는 원본이 들어와도 전체 데이터를 일괄 대체하지 말고, 그 원본이 책임지는 범위만 바꾸며 나머지 불확실성을 상태로 보존해야 한다는 점이다.",
+        "searchText": "정산 원본 우선순위와 잠정 상태 workflow ecommerce accounting data-quality dashboard 확정 리포트가 책임지는 범위만 대체하고, 정산과 원가가 확인된 손익을 잠정 판매 및 계산 불가 금액과 구분하는 기준이다. settlement source-precedence provisional recognition-date reconciliation subtotal missing-fees 통합 커머스 손익·정산 대시보드 fifo 재고·원가 원장 설계 다음 행동 중심 운영 대시보드 공개/비공개 지식 분리 시행착오 중심 작업 히스토리 목표는 판매 api와 실제 정산 리포트가 서로 다른 시점과 범위를 보여줄 때, 확정값과 잠정값을 섞지 않고 손익과 현금 흐름을 이어가는 것이었다.\n\n시행착오는 최신 정산 파일이 들어왔다는 이유로 전체 판매 데이터를 대체하면 다른 판매 방식의 정상 행까지 사라지고, 아직 정산 범위에 포함되지 않은 판매가 누락되는 문제였다. 발생일과 매출 인식일을 하나로 취급하면 취소와 지급 흐름의 기간도 왜곡됐다.\n\n개선 과정에서는 확정 리포트가 실제로 포함하는 판매 방식과 인식일 구간만 대체한다. 범위 밖의 판매는 삭제하지 않고 잠정 상태로 유지하며, 주문상품 손익과 현금 지급 원장은 서로 다른 관점으로 계산한다. 중복 자료와 같은 기간의 상충 자료는 조용히 덮어쓰지 않고 중단하거나 예외로 보낸다.\n\n현금 정산의 확정 손익 소계에는 정산이 확정되고 fifo 원가와 필요한 비용을 확인해 계산할 수 있는 건만 합산한다. 명시적으로 0인 수수료는 0으로 보존하고 값이 빠진 수수료는 미확인으로 남긴다. 잠정 판매가 포함된 집계 기간은 확정 소계에서 제외하고, 미확정 범위의 규모는 순매출로 따로 표시한다.\n\n결과는 숫자를 하나로 맞추는 화면이 아니라, 어떤 원본이 어느 범위를 확정했고 무엇이 아직 잠정인지 설명할 수 있는 정산 데이터 계약이 됐다. 공개 노드에는 실제 주문 행, 정산 금액과 원본 파일을 포함하지 않는다.\n\n재사용 가능한 원칙은 더 신뢰할 수 있는 원본이 들어와도 전체 데이터를 일괄 대체하지 말고, 그 원본이 책임지는 범위만 바꾸며 나머지 불확실성을 상태로 보존해야 한다는 점이다."
+      },
+      {
+        "id": "return-resale-event-identity",
+        "title": "반품·재판매 사건 정체성 검증",
+        "type": "insight",
+        "domains": [
+          "ecommerce",
+          "inventory",
+          "accounting",
+          "audit"
+        ],
+        "summary": "반품된 재고가 실제로 다시 판매됐는지 별도 증거로 연결하고, 취소나 추정 상태를 재판매 사실로 간주하지 않는 감사 원칙이다.",
+        "tags": [
+          "returns",
+          "resale",
+          "event-identity",
+          "inventory",
+          "auditability"
+        ],
+        "relatedNodes": [
+          {
+            "id": "fifo-inventory-cost-ledger-design",
+            "title": "FIFO 재고·원가 원장 설계",
+            "type": "improves"
+          },
+          {
+            "id": "settlement-source-precedence",
+            "title": "정산 원본 우선순위와 잠정 상태",
+            "type": "requires"
+          },
+          {
+            "id": "integrated-commerce-profit-settlement-dashboard",
+            "title": "통합 커머스 손익·정산 대시보드",
+            "type": "supports"
+          },
+          {
+            "id": "operations-dashboard-next-action",
+            "title": "다음 행동 중심 운영 대시보드",
+            "type": "instantiates"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "applies-to"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-09",
+          "end": "2026-10"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/return-resale-event-identity.md",
+        "lastUpdated": "2026-10-16",
+        "body": "목표는 판매 취소, 반품 입고, 재고 상태, 이후 재판매가 서로 다른 원본에 기록되는 환경에서 같은 사건을 중복 또는 추정으로 연결하지 않는 것이었다.\n\n시행착오는 원판매가 취소됐다는 사실만으로 해당 상품이 다시 판매됐다고 간주하거나, 생성된 재고 상태가 실제 확인 내용과 다를 때 자동 상태를 우선하면 원가와 재고가 함께 틀어지는 문제였다.\n\n개선 과정에서는 반품 입고와 이후 재판매를 각각 독립 사건으로 보존하고, 실제 재판매 원본과 일대일로 연결되는 경우에만 재판매로 확정한다. 회수됐지만 판매되지 않은 상태와 아직 회수되지 않은 상태를 구분하며, 사람이 확인한 재고 처분 상태가 상충하는 생성 결과보다 우선하도록 했다. 연결되지 않은 항목은 추정값 대신 예외 목록에 남긴다.\n\n결과는 반품을 단순한 음수 매출로 처리하지 않고 재고와 원가 흐름까지 추적할 수 있는 감사 가능한 구조가 됐다. 공개 노드에는 상품별 반품 내역, 판매 행과 금액을 포함하지 않는다.\n\n재사용 가능한 원칙은 한 사건의 취소가 다른 사건의 발생을 증명하지 않으며, 재고 이동과 재판매는 각각의 근거와 식별자로 연결해야 한다는 점이다.",
+        "searchText": "반품·재판매 사건 정체성 검증 insight ecommerce inventory accounting audit 반품된 재고가 실제로 다시 판매됐는지 별도 증거로 연결하고, 취소나 추정 상태를 재판매 사실로 간주하지 않는 감사 원칙이다. returns resale event-identity inventory auditability fifo 재고·원가 원장 설계 정산 원본 우선순위와 잠정 상태 통합 커머스 손익·정산 대시보드 다음 행동 중심 운영 대시보드 공개/비공개 지식 분리 목표는 판매 취소, 반품 입고, 재고 상태, 이후 재판매가 서로 다른 원본에 기록되는 환경에서 같은 사건을 중복 또는 추정으로 연결하지 않는 것이었다.\n\n시행착오는 원판매가 취소됐다는 사실만으로 해당 상품이 다시 판매됐다고 간주하거나, 생성된 재고 상태가 실제 확인 내용과 다를 때 자동 상태를 우선하면 원가와 재고가 함께 틀어지는 문제였다.\n\n개선 과정에서는 반품 입고와 이후 재판매를 각각 독립 사건으로 보존하고, 실제 재판매 원본과 일대일로 연결되는 경우에만 재판매로 확정한다. 회수됐지만 판매되지 않은 상태와 아직 회수되지 않은 상태를 구분하며, 사람이 확인한 재고 처분 상태가 상충하는 생성 결과보다 우선하도록 했다. 연결되지 않은 항목은 추정값 대신 예외 목록에 남긴다.\n\n결과는 반품을 단순한 음수 매출로 처리하지 않고 재고와 원가 흐름까지 추적할 수 있는 감사 가능한 구조가 됐다. 공개 노드에는 상품별 반품 내역, 판매 행과 금액을 포함하지 않는다.\n\n재사용 가능한 원칙은 한 사건의 취소가 다른 사건의 발생을 증명하지 않으며, 재고 이동과 재판매는 각각의 근거와 식별자로 연결해야 한다는 점이다."
+      },
+      {
+        "id": "promotion-history-event-deduplication",
+        "title": "할인 이력에서 반복 행사 구분",
+        "type": "case",
+        "domains": [
+          "ecommerce",
+          "sourcing",
+          "data-quality"
+        ],
+        "summary": "할인 관측을 행사 단위로 정리하고 수집 날짜나 행사 기간이 불명확한 기록을 표시해, 할인 주기의 근거를 남긴 사례다.",
+        "tags": [
+          "promotion",
+          "discount-history",
+          "deduplication",
+          "event-identity"
+        ],
+        "relatedNodes": [
+          {
+            "id": "evidence-based-marketplace-sourcing",
+            "title": "근거 기반 멀티마켓 소싱",
+            "type": "supports"
+          },
+          {
+            "id": "integrated-commerce-profit-settlement-dashboard",
+            "title": "통합 커머스 손익·정산 대시보드",
+            "type": "extends"
+          },
+          {
+            "id": "policy-freshness-check",
+            "title": "날짜성 정책 자료 검증",
+            "type": "requires"
+          },
+          {
+            "id": "work-history-trial-error-log",
+            "title": "시행착오 중심 작업 히스토리",
+            "type": "derived-from"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-11",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/promotion-history-event-deduplication.md",
+        "lastUpdated": "2026-12-10",
+        "body": "목표는 누적 할인 이력에서 같은 상품의 행사가 얼마나 자주 돌아오는지 확인하는 것이었다.\n\n하나의 행사를 여러 날 수집하면 행사 횟수가 부풀고, 현재 할인 목록만 보면 종료된 행사가 빠진다. 수집일과 행사 기간은 각각 관측 시점과 행사의 지속 기간을 뜻하므로 따로 기록해야 한다.\n\n누적 이력에서 상품 식별자, 판매 채널, 행사 기간이 같은 관측을 한 행사로 묶었다. 수집 날짜나 행사 기간이 불명확한 건은 누락 여부를 표시해 주기 추정 전에 확인할 수 있게 했다.\n\n이 방식은 행사 건수와 관측 횟수를 구분하고 주기 추정에 사용한 근거를 점검할 수 있게 한다. 행사가 반복된다는 관측은 다음 행사 일정의 확정을 의미하지 않는다.",
+        "searchText": "할인 이력에서 반복 행사 구분 case ecommerce sourcing data-quality 할인 관측을 행사 단위로 정리하고 수집 날짜나 행사 기간이 불명확한 기록을 표시해, 할인 주기의 근거를 남긴 사례다. promotion discount-history deduplication event-identity 근거 기반 멀티마켓 소싱 통합 커머스 손익·정산 대시보드 날짜성 정책 자료 검증 시행착오 중심 작업 히스토리 목표는 누적 할인 이력에서 같은 상품의 행사가 얼마나 자주 돌아오는지 확인하는 것이었다.\n\n하나의 행사를 여러 날 수집하면 행사 횟수가 부풀고, 현재 할인 목록만 보면 종료된 행사가 빠진다. 수집일과 행사 기간은 각각 관측 시점과 행사의 지속 기간을 뜻하므로 따로 기록해야 한다.\n\n누적 이력에서 상품 식별자, 판매 채널, 행사 기간이 같은 관측을 한 행사로 묶었다. 수집 날짜나 행사 기간이 불명확한 건은 누락 여부를 표시해 주기 추정 전에 확인할 수 있게 했다.\n\n이 방식은 행사 건수와 관측 횟수를 구분하고 주기 추정에 사용한 근거를 점검할 수 있게 한다. 행사가 반복된다는 관측은 다음 행사 일정의 확정을 의미하지 않는다."
+      },
+      {
+        "id": "cloud-to-local-code-handoff",
+        "title": "클라우드 개발에서 로컬 운영으로 코드 인계",
+        "type": "workflow",
+        "domains": [
+          "operations",
+          "automation",
+          "handoff"
+        ],
+        "summary": "클라우드에서 코드와 합성 테스트를 검토하고 승인된 변경을 운영 PC에서 점검해 반영하는 인계 방식이다.",
+        "tags": [
+          "cloud-development",
+          "code-review",
+          "handoff",
+          "synthetic-tests"
+        ],
+        "relatedNodes": [
+          {
+            "id": "cross-device-handoff-system",
+            "title": "집과 회사 작업 연속성",
+            "type": "extends"
+          },
+          {
+            "id": "public-private-knowledge-boundary",
+            "title": "공개/비공개 지식 분리",
+            "type": "requires"
+          },
+          {
+            "id": "transactional-knowledge-refresh",
+            "title": "검증·복구 가능한 지식 갱신",
+            "type": "related-to"
+          },
+          {
+            "id": "operations-dashboard-next-action",
+            "title": "다음 행동 중심 운영 대시보드",
+            "type": "supports"
+          }
+        ],
+        "sources": [],
+        "period": {
+          "start": "2026-12",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/cloud-to-local-code-handoff.md",
+        "lastUpdated": "2026-12-10",
+        "body": "목표는 클라우드에서 대시보드 개발을 이어가면서 실제 운영 데이터와 실행 환경을 운영 PC에 두는 것이었다.\n\n클라우드에서 코드 검토까지 마쳐도 운영 PC에는 기존 작업과 별도의 실행 조건이 남아 있다. 이 상태에서 코드를 반영하려면 변경 범위와 검증 근거를 함께 전달해야 한다.\n\n클라우드 작업은 코드와 합성 테스트로 검증할 수 있는 범위로 잡고, 검토 요청에 변경 내용과 검증 결과를 남기는 흐름을 마련했다. 운영 PC에서는 승인된 변경과 현지 작업 상태를 대조한 뒤 반영과 재검증을 진행하도록 했다.\n\n인계 도구의 확인 범위는 합성 저장소다. 실제 클라우드 변경의 운영 반영과 그 환경에서의 실행 검증은 후속 단계로 남아 있다.",
+        "searchText": "클라우드 개발에서 로컬 운영으로 코드 인계 workflow operations automation handoff 클라우드에서 코드와 합성 테스트를 검토하고 승인된 변경을 운영 pc에서 점검해 반영하는 인계 방식이다. cloud-development code-review handoff synthetic-tests 집과 회사 작업 연속성 공개/비공개 지식 분리 검증·복구 가능한 지식 갱신 다음 행동 중심 운영 대시보드 목표는 클라우드에서 대시보드 개발을 이어가면서 실제 운영 데이터와 실행 환경을 운영 pc에 두는 것이었다.\n\n클라우드에서 코드 검토까지 마쳐도 운영 pc에는 기존 작업과 별도의 실행 조건이 남아 있다. 이 상태에서 코드를 반영하려면 변경 범위와 검증 근거를 함께 전달해야 한다.\n\n클라우드 작업은 코드와 합성 테스트로 검증할 수 있는 범위로 잡고, 검토 요청에 변경 내용과 검증 결과를 남기는 흐름을 마련했다. 운영 pc에서는 승인된 변경과 현지 작업 상태를 대조한 뒤 반영과 재검증을 진행하도록 했다.\n\n인계 도구의 확인 범위는 합성 저장소다. 실제 클라우드 변경의 운영 반영과 그 환경에서의 실행 검증은 후속 단계로 남아 있다."
       }
     ]
   },
   "graphData": {
-    "generatedAt": "2026-06-12T03:19:31.906Z",
+    "generatedAt": "2026-12-10T09:04:30.171Z",
     "policy": {
       "publicOnly": true,
       "source": "08_public/portfolio/allowlist.json",
       "allowedRoot": "08_public"
     },
     "stats": {
-      "publicNodeCount": 32,
-      "publicEdgeCount": 122,
+      "publicNodeCount": 43,
+      "publicEdgeCount": 176,
       "excludedPrivateCount": 0
     },
     "nodes": [
@@ -2141,21 +2772,22 @@ window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
           "second-brain",
           "handoff"
         ],
-        "summary": "여러 PC와 여러 AI 도구 사이에서 작업을 이어가기 위해 원본, 상태, 캐시, 실행 지침, 핸드오프 문서를 분리하는 운영 방식이다.",
+        "summary": "여러 PC와 AI 도구 사이에서 작업을 이어가기 위해 원본, 실행 상태, 임시 산출물, 핸드오프와 중간 체크포인트를 분리하는 운영 방식이다.",
         "tags": [
           "handoff",
           "multi-device",
           "continuity",
-          "workspace-routing"
+          "workspace-routing",
+          "checkpoint"
         ],
         "period": {
           "start": "2026-03",
-          "end": "2026-06"
+          "end": "2026-10"
         },
         "visibility": "public",
         "publicOnly": true,
         "sourcePath": "08_public/portfolio/nodes/cross-device-handoff-system.md",
-        "lastUpdated": "2026-06-09"
+        "lastUpdated": "2026-10-29"
       },
       {
         "id": "ai-workflow-career-positioning",
@@ -2549,6 +3181,300 @@ window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
         "publicOnly": true,
         "sourcePath": "08_public/portfolio/nodes/meritz-dashboard-portfolio-demo.md",
         "lastUpdated": "2026-06-11"
+      },
+      {
+        "id": "okf-compatible-knowledge-layer",
+        "title": "OKF 호환 지식 운영 계층",
+        "type": "tool",
+        "domains": [
+          "second-brain",
+          "knowledge-management",
+          "ai-agent"
+        ],
+        "summary": "기존 LLM Wiki와 프로젝트별 원본 체계를 유지하면서, 여러 AI Agent가 같은 지식을 읽을 수 있도록 메타데이터·내보내기·검증 계층을 추가한 구조다.",
+        "tags": [
+          "okf",
+          "knowledge-graph",
+          "metadata",
+          "interoperability",
+          "agent-readable"
+        ],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/okf-compatible-knowledge-layer.md",
+        "lastUpdated": "2026-07-13"
+      },
+      {
+        "id": "transactional-knowledge-refresh",
+        "title": "검증·복구 가능한 지식 갱신",
+        "type": "workflow",
+        "domains": [
+          "second-brain",
+          "automation",
+          "reliability"
+        ],
+        "summary": "지식 번들을 바로 덮어쓰지 않고 임시 생성, 검증, 정확한 파일 비교, 교체, 백업과 복구를 한 흐름으로 묶은 갱신 방식이다.",
+        "tags": [
+          "validation",
+          "rollback",
+          "reproducibility",
+          "cross-device",
+          "knowledge-refresh"
+        ],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/transactional-knowledge-refresh.md",
+        "lastUpdated": "2026-07-13"
+      },
+      {
+        "id": "integrated-commerce-profit-settlement-dashboard",
+        "title": "통합 커머스 손익·정산 대시보드",
+        "type": "case",
+        "domains": [
+          "ecommerce",
+          "dashboard",
+          "data-modeling",
+          "operations"
+        ],
+        "summary": "판매, 매입원가, 채널 비용, 영업이익과 실제 정산 흐름을 한 화면에서 보되 서로 다른 회계 관점을 섞지 않도록 설계한 운영 대시보드다.",
+        "tags": [
+          "commerce",
+          "profitability",
+          "settlement",
+          "data-quality",
+          "dashboard"
+        ],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-08"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/integrated-commerce-profit-settlement-dashboard.md",
+        "lastUpdated": "2026-08-25"
+      },
+      {
+        "id": "fifo-inventory-cost-ledger-design",
+        "title": "FIFO 재고·원가 원장 설계",
+        "type": "scenario",
+        "domains": [
+          "ecommerce",
+          "data-modeling",
+          "accounting",
+          "operations"
+        ],
+        "summary": "여러 판매 채널이 공유하는 재고의 원가를 한 번씩 배분하고, 재결제·묶음 매입·반품을 추적하는 FIFO 원장 설계와 적용 사례다.",
+        "tags": [
+          "fifo",
+          "inventory",
+          "cost-ledger",
+          "exceptions",
+          "event-identity",
+          "unit-conversion"
+        ],
+        "period": {
+          "start": "2026-08",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/fifo-inventory-cost-ledger-design.md",
+        "lastUpdated": "2026-12-10"
+      },
+      {
+        "id": "insurance-partner-education-portal",
+        "title": "보험 파트너 교육 포털",
+        "type": "case",
+        "domains": [
+          "insurance",
+          "education",
+          "mobile",
+          "workflow"
+        ],
+        "summary": "관리자용 운영 화면과 분리해, 시험 이후 온보딩·필수교육·상황 중심 상품 학습을 모바일에서 이어가도록 만든 교육 포털이다.",
+        "tags": [
+          "insurance",
+          "onboarding",
+          "education",
+          "mobile-portal",
+          "content-design"
+        ],
+        "period": {
+          "start": "2026-06",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/insurance-partner-education-portal.md",
+        "lastUpdated": "2026-07-03"
+      },
+      {
+        "id": "mobile-cardnews-production-workflow",
+        "title": "모바일 카드뉴스 제작 워크플로우",
+        "type": "workflow",
+        "domains": [
+          "education",
+          "content",
+          "automation",
+          "mobile"
+        ],
+        "summary": "검토 가능한 원고 데이터를 기준으로 카드별 HTML과 이미지를 재생성하고, 모바일 가독성과 최신성 경계를 확인하는 콘텐츠 제작 흐름이다.",
+        "tags": [
+          "cardnews",
+          "json",
+          "html",
+          "rendering",
+          "mobile-qa"
+        ],
+        "period": {
+          "start": "2026-07",
+          "end": "2026-07"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/mobile-cardnews-production-workflow.md",
+        "lastUpdated": "2026-07-03"
+      },
+      {
+        "id": "evidence-based-marketplace-sourcing",
+        "title": "근거 기반 멀티마켓 소싱",
+        "type": "case",
+        "domains": [
+          "ecommerce",
+          "sourcing",
+          "data-quality",
+          "operations"
+        ],
+        "summary": "국내 구매 후보와 여러 재판매 마켓을 비교할 때 상품 정체성, 실행 상태, 구매 판정, 근거 최신성을 분리해 판단하는 소싱 방식이다.",
+        "tags": [
+          "sourcing",
+          "product-identity",
+          "evidence",
+          "marketplace",
+          "exceptions"
+        ],
+        "period": {
+          "start": "2026-10",
+          "end": "2026-11"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/evidence-based-marketplace-sourcing.md",
+        "lastUpdated": "2026-11-12"
+      },
+      {
+        "id": "settlement-source-precedence",
+        "title": "정산 원본 우선순위와 잠정 상태",
+        "type": "workflow",
+        "domains": [
+          "ecommerce",
+          "accounting",
+          "data-quality",
+          "dashboard"
+        ],
+        "summary": "확정 리포트가 책임지는 범위만 대체하고, 정산과 원가가 확인된 손익을 잠정 판매 및 계산 불가 금액과 구분하는 기준이다.",
+        "tags": [
+          "settlement",
+          "source-precedence",
+          "provisional",
+          "recognition-date",
+          "reconciliation",
+          "subtotal",
+          "missing-fees"
+        ],
+        "period": {
+          "start": "2026-08",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/settlement-source-precedence.md",
+        "lastUpdated": "2026-12-10"
+      },
+      {
+        "id": "return-resale-event-identity",
+        "title": "반품·재판매 사건 정체성 검증",
+        "type": "insight",
+        "domains": [
+          "ecommerce",
+          "inventory",
+          "accounting",
+          "audit"
+        ],
+        "summary": "반품된 재고가 실제로 다시 판매됐는지 별도 증거로 연결하고, 취소나 추정 상태를 재판매 사실로 간주하지 않는 감사 원칙이다.",
+        "tags": [
+          "returns",
+          "resale",
+          "event-identity",
+          "inventory",
+          "auditability"
+        ],
+        "period": {
+          "start": "2026-09",
+          "end": "2026-10"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/return-resale-event-identity.md",
+        "lastUpdated": "2026-10-16"
+      },
+      {
+        "id": "promotion-history-event-deduplication",
+        "title": "할인 이력에서 반복 행사 구분",
+        "type": "case",
+        "domains": [
+          "ecommerce",
+          "sourcing",
+          "data-quality"
+        ],
+        "summary": "할인 관측을 행사 단위로 정리하고 수집 날짜나 행사 기간이 불명확한 기록을 표시해, 할인 주기의 근거를 남긴 사례다.",
+        "tags": [
+          "promotion",
+          "discount-history",
+          "deduplication",
+          "event-identity"
+        ],
+        "period": {
+          "start": "2026-11",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/promotion-history-event-deduplication.md",
+        "lastUpdated": "2026-12-10"
+      },
+      {
+        "id": "cloud-to-local-code-handoff",
+        "title": "클라우드 개발에서 로컬 운영으로 코드 인계",
+        "type": "workflow",
+        "domains": [
+          "operations",
+          "automation",
+          "handoff"
+        ],
+        "summary": "클라우드에서 코드와 합성 테스트를 검토하고 승인된 변경을 운영 PC에서 점검해 반영하는 인계 방식이다.",
+        "tags": [
+          "cloud-development",
+          "code-review",
+          "handoff",
+          "synthetic-tests"
+        ],
+        "period": {
+          "start": "2026-12",
+          "end": "2026-12"
+        },
+        "visibility": "public",
+        "publicOnly": true,
+        "sourcePath": "08_public/portfolio/nodes/cloud-to-local-code-handoff.md",
+        "lastUpdated": "2026-12-10"
       }
     ],
     "edges": [
@@ -2816,6 +3742,11 @@ window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
         "source": "cross-device-handoff-system",
         "target": "public-private-knowledge-boundary",
         "type": "requires"
+      },
+      {
+        "source": "cross-device-handoff-system",
+        "target": "transactional-knowledge-refresh",
+        "type": "supports"
       },
       {
         "source": "ai-workflow-career-positioning",
@@ -3160,6 +4091,271 @@ window.SECOND_BRAIN_PORTFOLIO_DATA = Object.freeze({
       {
         "source": "meritz-dashboard-portfolio-demo",
         "target": "ai-workflow-career-positioning",
+        "type": "supports"
+      },
+      {
+        "source": "okf-compatible-knowledge-layer",
+        "target": "second-brain-search",
+        "type": "extends"
+      },
+      {
+        "source": "okf-compatible-knowledge-layer",
+        "target": "public-private-knowledge-boundary",
+        "type": "requires"
+      },
+      {
+        "source": "okf-compatible-knowledge-layer",
+        "target": "cross-device-handoff-system",
+        "type": "supports"
+      },
+      {
+        "source": "okf-compatible-knowledge-layer",
+        "target": "transactional-knowledge-refresh",
+        "type": "requires"
+      },
+      {
+        "source": "okf-compatible-knowledge-layer",
+        "target": "work-history-trial-error-log",
+        "type": "derived-from"
+      },
+      {
+        "source": "transactional-knowledge-refresh",
+        "target": "okf-compatible-knowledge-layer",
+        "type": "supports"
+      },
+      {
+        "source": "transactional-knowledge-refresh",
+        "target": "cross-device-handoff-system",
+        "type": "improves"
+      },
+      {
+        "source": "transactional-knowledge-refresh",
+        "target": "public-private-knowledge-boundary",
+        "type": "requires"
+      },
+      {
+        "source": "transactional-knowledge-refresh",
+        "target": "ai-agent-quality-evaluation",
+        "type": "instantiates"
+      },
+      {
+        "source": "integrated-commerce-profit-settlement-dashboard",
+        "target": "costco-dashboard-portfolio-demo",
+        "type": "extends"
+      },
+      {
+        "source": "integrated-commerce-profit-settlement-dashboard",
+        "target": "operations-dashboard-next-action",
+        "type": "instantiates"
+      },
+      {
+        "source": "integrated-commerce-profit-settlement-dashboard",
+        "target": "fifo-inventory-cost-ledger-design",
+        "type": "requires"
+      },
+      {
+        "source": "integrated-commerce-profit-settlement-dashboard",
+        "target": "policy-freshness-check",
+        "type": "requires"
+      },
+      {
+        "source": "integrated-commerce-profit-settlement-dashboard",
+        "target": "public-private-knowledge-boundary",
+        "type": "applies-to"
+      },
+      {
+        "source": "integrated-commerce-profit-settlement-dashboard",
+        "target": "work-history-trial-error-log",
+        "type": "derived-from"
+      },
+      {
+        "source": "fifo-inventory-cost-ledger-design",
+        "target": "integrated-commerce-profit-settlement-dashboard",
+        "type": "supports"
+      },
+      {
+        "source": "fifo-inventory-cost-ledger-design",
+        "target": "operations-dashboard-next-action",
+        "type": "improves"
+      },
+      {
+        "source": "fifo-inventory-cost-ledger-design",
+        "target": "work-history-trial-error-log",
+        "type": "derived-from"
+      },
+      {
+        "source": "fifo-inventory-cost-ledger-design",
+        "target": "public-private-knowledge-boundary",
+        "type": "applies-to"
+      },
+      {
+        "source": "insurance-partner-education-portal",
+        "target": "meritz-dashboard-portfolio-demo",
+        "type": "extends"
+      },
+      {
+        "source": "insurance-partner-education-portal",
+        "target": "branch-onboarding-workflow",
+        "type": "instantiates"
+      },
+      {
+        "source": "insurance-partner-education-portal",
+        "target": "education-visual-onboarding",
+        "type": "improves"
+      },
+      {
+        "source": "insurance-partner-education-portal",
+        "target": "mobile-cardnews-production-workflow",
+        "type": "requires"
+      },
+      {
+        "source": "insurance-partner-education-portal",
+        "target": "policy-freshness-check",
+        "type": "requires"
+      },
+      {
+        "source": "insurance-partner-education-portal",
+        "target": "public-private-knowledge-boundary",
+        "type": "applies-to"
+      },
+      {
+        "source": "mobile-cardnews-production-workflow",
+        "target": "insurance-partner-education-portal",
+        "type": "supports"
+      },
+      {
+        "source": "mobile-cardnews-production-workflow",
+        "target": "education-visual-onboarding",
+        "type": "instantiates"
+      },
+      {
+        "source": "mobile-cardnews-production-workflow",
+        "target": "prompt-library-ecommerce-detail-pages",
+        "type": "related-to"
+      },
+      {
+        "source": "mobile-cardnews-production-workflow",
+        "target": "policy-freshness-check",
+        "type": "requires"
+      },
+      {
+        "source": "mobile-cardnews-production-workflow",
+        "target": "ai-agent-quality-evaluation",
+        "type": "supports"
+      },
+      {
+        "source": "evidence-based-marketplace-sourcing",
+        "target": "global-commerce-regulation-margin",
+        "type": "extends"
+      },
+      {
+        "source": "evidence-based-marketplace-sourcing",
+        "target": "brand-channel-validation",
+        "type": "requires"
+      },
+      {
+        "source": "evidence-based-marketplace-sourcing",
+        "target": "policy-freshness-check",
+        "type": "requires"
+      },
+      {
+        "source": "evidence-based-marketplace-sourcing",
+        "target": "operations-dashboard-next-action",
+        "type": "instantiates"
+      },
+      {
+        "source": "evidence-based-marketplace-sourcing",
+        "target": "work-history-trial-error-log",
+        "type": "derived-from"
+      },
+      {
+        "source": "settlement-source-precedence",
+        "target": "integrated-commerce-profit-settlement-dashboard",
+        "type": "improves"
+      },
+      {
+        "source": "settlement-source-precedence",
+        "target": "fifo-inventory-cost-ledger-design",
+        "type": "requires"
+      },
+      {
+        "source": "settlement-source-precedence",
+        "target": "operations-dashboard-next-action",
+        "type": "supports"
+      },
+      {
+        "source": "settlement-source-precedence",
+        "target": "public-private-knowledge-boundary",
+        "type": "applies-to"
+      },
+      {
+        "source": "settlement-source-precedence",
+        "target": "work-history-trial-error-log",
+        "type": "derived-from"
+      },
+      {
+        "source": "return-resale-event-identity",
+        "target": "fifo-inventory-cost-ledger-design",
+        "type": "improves"
+      },
+      {
+        "source": "return-resale-event-identity",
+        "target": "settlement-source-precedence",
+        "type": "requires"
+      },
+      {
+        "source": "return-resale-event-identity",
+        "target": "integrated-commerce-profit-settlement-dashboard",
+        "type": "supports"
+      },
+      {
+        "source": "return-resale-event-identity",
+        "target": "operations-dashboard-next-action",
+        "type": "instantiates"
+      },
+      {
+        "source": "return-resale-event-identity",
+        "target": "public-private-knowledge-boundary",
+        "type": "applies-to"
+      },
+      {
+        "source": "promotion-history-event-deduplication",
+        "target": "evidence-based-marketplace-sourcing",
+        "type": "supports"
+      },
+      {
+        "source": "promotion-history-event-deduplication",
+        "target": "integrated-commerce-profit-settlement-dashboard",
+        "type": "extends"
+      },
+      {
+        "source": "promotion-history-event-deduplication",
+        "target": "policy-freshness-check",
+        "type": "requires"
+      },
+      {
+        "source": "promotion-history-event-deduplication",
+        "target": "work-history-trial-error-log",
+        "type": "derived-from"
+      },
+      {
+        "source": "cloud-to-local-code-handoff",
+        "target": "cross-device-handoff-system",
+        "type": "extends"
+      },
+      {
+        "source": "cloud-to-local-code-handoff",
+        "target": "public-private-knowledge-boundary",
+        "type": "requires"
+      },
+      {
+        "source": "cloud-to-local-code-handoff",
+        "target": "transactional-knowledge-refresh",
+        "type": "related-to"
+      },
+      {
+        "source": "cloud-to-local-code-handoff",
+        "target": "operations-dashboard-next-action",
         "type": "supports"
       }
     ]
